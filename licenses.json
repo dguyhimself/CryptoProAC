@@ -1,0 +1,13 @@
+[
+  {
+    "serial": "CPRO-Y4PY-9N88-YRVC",
+    "buyer": "",
+    "maxDevices": 1,
+    "devices": [
+      "dev_v8mkju40oqg_my63uovn"
+    ],
+    "revoked": false,
+    "createdAt": "2026-12-27T17:37:39.367Z",
+    "activatedAt": "2026-12-27T17:37:50.026Z"
+  }
+]
