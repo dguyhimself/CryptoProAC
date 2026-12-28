@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت لایسنس‌ها | آکادمی کریپتو</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Vazirmatn', sans-serif; background: #f3f5fa; color: #0f172a; padding: 28px 18px; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 24px -12px rgba(15,23,42,0.08); }
+    h1 { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+    .sub { font-size: 0.85rem; color: #64748b; margin-bottom: 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .field { flex: 1; min-width: 160px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.88rem; outline: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; direction: ltr; }
+    .btn { padding: 10px 16px; border-radius: 10px; border: none; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .btn-rose { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
+    .btn-sm { padding: 5px 10px; font-size: 0.75rem; border-radius: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; text-align: center; }
+    .stat .v { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 900; }
+    .stat .l { font-size: 0.76rem; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 680px; }
+    th, td { padding: 11px 10px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #64748b; font-weight: 800; font-size: 0.76rem; }
+    .chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .chip-ok { background: #ecfdf5; color: #059669; }
+    .chip-wait { background: #eff6ff; color: #2563eb; }
+    .chip-bad { background: #fff1f2; color: #e11d48; }
+    .table-wrap { overflow-x: auto; }
+    #appBox { display: none; }
+    #createdBox { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Login Box -->
+    <div class="card" id="loginBox" style="max-width:420px;margin:70px auto">
+      <h1>ورود مدیریت لایسنس‌ها</h1>
+      <p class="sub">رمز پیش‌فرض در index.js برابر <span class="mono">admin12345</span> است — قبل از انتشار حتماً عوضش کنید.</p>
+      <div class="field" style="margin-bottom:12px">
+        <label>رمز مدیریت (ADMIN_PASS)</label>
+        <input id="passInput" type="password" placeholder="Admin Password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%" id="loginBtn">ورود به پنل</button>
+      <p id="loginErr" style="color:#e11d48;font-size:0.82rem;margin-top:8px"></p>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="appBox">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <h1>مدیریت شماره سریال‌های آکادمی کریپتو</h1>
+          <p class="sub" style="margin:0">تولید، ردیابی، ریست دستگاه و مسدودسازی سریال‌های خریداران ($20)</p>
+        </div>
+        <a href="/" class="btn btn-amber">بازگشت به سایت اصلی</a>
+      </div>
+
+      <div class="stats" id="statsRow"></div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px">تولید شماره سریال جدید</h3>
+        <div class="row">
+          <div class="field"><label>نام یا یادداشت خریدار (اختیاری)</label><input id="genBuyer" placeholder="مثلاً: احمد کابل - واتس‌اپ" /></div>
+          <div class="field" style="max-width:130px"><label>تعداد سریال</label><input id="genCount" type="number" min="1" max="50" value="1" class="mono" /></div>
+          <div class="field" style="max-width:150px"><label>حداکثر دستگاه</label><input id="genMax" type="number" min="1" max="10" value="2" class="mono" /></div>
+          <button class="btn btn-emerald" id="genBtn">تولید سریال</button>
+        </div>
+        <div id="createdBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="color:#065f46;font-size:0.84rem">سریال‌های ساخته شد:</strong>
+            <button class="btn btn-emerald btn-sm" id="copyCreatedBtn">کاپی همه</button>
+          </div>
+          <div id="createdList" class="mono" style="font-size:0.88rem;font-weight:700;line-height:1.9"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:12px;justify-content:space-between">
+          <h3>لیست همه سریال‌ها</h3>
+          <input id="searchBox" style="max-width:260px" placeholder="جستجو بر اساس نام یا سریال..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>شماره سریال</th><th>خریدار / یادداشت</th><th>دستگاه‌ها</th><th>وضعیت</th><th>تاریخ ساخت</th><th>عملیات</th></tr>
+            </thead>
+            <tbody id="licBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let adminKey = sessionStorage.getItem('cp_admin_key') || '';
+    let allLicenses = [];
+    let lastCreated = [];
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey, ...(opts.headers || {}) } });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      return d;
+    }
+
+    async function loadList() {
+      const d = await api('/api/admin/licenses');
+      allLicenses = d.licenses || [];
+      render();
+    }
+
+    function render() {
+      const total = allLicenses.length;
+      const active = allLicenses.filter(x => !x.revoked && x.devices.length > 0).length;
+      const unused = allLicenses.filter(x => !x.revoked && x.devices.length === 0).length;
+      const revoked = allLicenses.filter(x => x.revoked).length;
+      document.getElementById('statsRow').innerHTML = `
+        <div class="stat"><div class="v">${total}</div><div class="l">کل سریال‌ها</div></div>
+        <div class="stat"><div class="v" style="color:#059669">${active}</div><div class="l">فعال‌شده توسط خریدار</div></div>
+        <div class="stat"><div class="v" style="color:#2563eb">${unused}</div><div class="l">استفاده‌نشده</div></div>
+        <div class="stat"><div class="v" style="color:#e11d48">${revoked}</div><div class="l">مسدود (Revoked)</div></div>
+      `;
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const rows = allLicenses.filter(x => !q || x.serial.toLowerCase().includes(q) || (x.buyer || '').toLowerCase().includes(q));
+      document.getElementById('licBody').innerHTML = rows.map(x => `
+        <tr>
+          <td class="mono"><strong>${x.serial}</strong></td>
+          <td>${x.buyer || '—'}</td>
+          <td class="mono">${x.devices.length} / ${x.maxDevices}</td>
+          <td>${x.revoked ? '<span class="chip chip-bad">مسدود</span>' : x.devices.length ? '<span class="chip chip-ok">فعال</span>' : '<span class="chip chip-wait">آزاد</span>'}</td>
+          <td class="mono">${(x.createdAt || '').slice(0, 10)}</td>
+          <td style="white-space:nowrap">
+            <button class="btn btn-amber btn-sm" onclick="copyOne('${x.serial}')">کاپی</button>
+            <button class="btn btn-amber btn-sm" onclick="resetDev('${x.serial}')">ریست دستگاه</button>
+            <button class="btn btn-rose btn-sm" onclick="toggleRev('${x.serial}')">${x.revoked ? 'باز کردن' : 'مسدود'}</button>
+            <button class="btn btn-rose btn-sm" onclick="delKey('${x.serial}')">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.copyOne = s => navigator.clipboard?.writeText(s);
+    window.resetDev = async s => { await api('/api/admin/licenses/reset-devices', { method: 'POST', body: JSON.stringify({ serial: s }) }); loadList(); };
+    window.toggleRev = async s => { await api('/api/admin/licenses/revoke', { method: 'POST', body: JSON.stringify({ serial: s }) }); loadList(); };
+    window.delKey = async s => { if (confirm('حذف شود؟')) { await api('/api/admin/licenses/' + encodeURIComponent(s), { method: 'DELETE' }); loadList(); } };
+
+    document.getElementById('genBtn').addEventListener('click', async () => {
+      const buyer = document.getElementById('genBuyer').value;
+      const count = Number(document.getElementById('genCount').value) || 1;
+      const maxDevices = Number(document.getElementById('genMax').value) || 2;
+      const d = await api('/api/admin/licenses/generate', { method: 'POST', body: JSON.stringify({ buyer, count, maxDevices }) });
+      lastCreated = d.created.map(x => x.serial);
+      document.getElementById('createdList').innerHTML = lastCreated.join('<br/>');
+      document.getElementById('createdBox').style.display = 'block';
+      document.getElementById('genBuyer').value = '';
+      loadList();
+    });
+    document.getElementById('copyCreatedBtn').addEventListener('click', () => navigator.clipboard?.writeText(lastCreated.join('\n')));
+    document.getElementById('searchBox').addEventListener('input', render);
+
+    async function tryLogin(key) {
+      adminKey = key;
+      try {
+        await loadList();
+        sessionStorage.setItem('cp_admin_key', key);
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('appBox').style.display = 'block';
+      } catch (e) {
+        document.getElementById('loginErr').textContent = e.message;
+      }
+    }
+    document.getElementById('loginBtn').addEventListener('click', () => tryLogin(document.getElementById('passInput').value));
+    if (adminKey) tryLogin(adminKey);
+  </script>
+</body>
+</html>

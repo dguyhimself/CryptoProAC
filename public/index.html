@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آکادمی کریپتو | پلتفرم جامع آموزش، تحلیل، ابزار و اخبار ارزهای دیجیتال</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M32 14L48 23V41L32 50L16 41V23L32 14Z' fill='%23fff' fill-opacity='.18' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M24 36l6-8 5 5 6-9' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       Design System — Premium Fintech Academy Platform (Light + Clean Dark)
+    ===================================================================== */
+    :root {
+      --bg-canvas: #f3f5fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #edf1f8;
+      --bg-sidebar: #ffffff;
+      --border: #e3e8f2;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 32px -10px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 24px 56px -16px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --sidebar-w: 282px;
+      --topbar-h: 68px;
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0b0f18;
+      --bg-surface: #121826;
+      --bg-subtle: #161e30;
+      --bg-muted: #1c263b;
+      --bg-sidebar: #0f1522;
+      --border: #222d44;
+      --border-strong: #324160;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.35);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 54px -18px rgba(0, 0, 0, 0.62);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    .icon {
+      width: 20px; height: 20px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+    }
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-lg { width: 24px; height: 24px; }
+
+    /* Smooth Platform Animations */
+    @keyframes viewFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes floatAlt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @keyframes liveBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+    @keyframes drawLine { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+    .anim-float { animation: floatSoft 4.2s ease-in-out infinite; }
+    .anim-float-2 { animation: floatAlt 4.8s ease-in-out infinite; }
+    .anim-draw { stroke-dasharray: 600; animation: drawLine 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* =====================================================================
+       App Shell (Sidebar + Main Area)
+    ===================================================================== */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-left: 1px solid var(--border);
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+      display: flex; flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h); padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link { display: flex; align-items: center; gap: 11px; color: var(--text-primary); cursor: pointer; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5 65%, #059669);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+    }
+    .brand-name { font-weight: 900; font-size: 1rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .brand-tag { font-size: 0.7rem; color: var(--blue); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .brand-pro-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); animation: liveBlink 2s infinite; }
+
+    .sidebar-close {
+      display: none; width: 34px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary);
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .sidebar-scroll {
+      flex: 1; overflow-y: auto; padding: 14px 12px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .side-group-title {
+      font-size: 0.7rem; font-weight: 800; color: var(--text-muted);
+      padding: 0 10px 6px; letter-spacing: 0.02em;
+    }
+
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+
+    .side-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 9px 11px; border-radius: 11px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-secondary); font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; text-align: right; transition: all 0.16s ease;
+    }
+    .side-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .side-item-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .side-item:hover:not(:disabled) { background: var(--bg-muted); color: var(--text-primary); }
+    .side-item.active { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); font-weight: 700; }
+    .side-item:disabled { opacity: 0.52; cursor: not-allowed; }
+
+    .side-check {
+      width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+      flex-shrink: 0; border: 1.5px solid var(--border-strong); color: transparent;
+    }
+    .side-check.done { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+    .sidebar-footer { padding: 14px; border-top: 1px solid var(--border); }
+    .side-progress-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+    .side-progress-top { display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; margin-bottom: 7px; }
+
+    .bar-track { height: 8px; border-radius: 99px; background: var(--bg-muted); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--emerald)); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .bar-fill.rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 55; backdrop-filter: blur(2px); }
+    .sidebar-backdrop.open { display: block; }
+
+    .main-area { flex: 1; margin-right: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar {
+      height: var(--topbar-h); background: var(--bg-surface); border-bottom: 1px solid var(--border);
+      padding: 0 26px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-toggle {
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-primary);
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .breadcrumbs strong { color: var(--text-primary); font-weight: 800; }
+    .breadcrumbs button { background: none; border: none; color: var(--blue); font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .breadcrumbs button:hover { text-decoration: underline; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-secondary); display: grid; place-items: center;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text-primary); background: var(--bg-muted); }
+
+    .content-pad { padding: 24px 28px 40px; max-width: 1220px; width: 100%; margin: 0 auto; }
+    .view { display: none; animation: viewFade 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active { display: block; }
+
+    /* =====================================================================
+       Buttons & Chips
+    ===================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 11px; border: 1px solid transparent;
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.55); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-white { background: #fff; color: #1e3a8a; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.28); }
+    .btn-white:hover { transform: translateY(-1px); background: #f8fafc; }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg-muted); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .btn-rose:hover { filter: brightness(0.97); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 9px; }
+
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .chip-blue { background: var(--blue-soft); color: var(--blue); }
+    .chip-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .chip-amber { background: var(--amber-soft); color: var(--amber); }
+    .chip-rose { background: var(--rose-soft); color: var(--rose); }
+    .chip-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .chip-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .chip-muted { background: var(--bg-muted); color: var(--text-muted); }
+
+    /* =====================================================================
+       LIVE COIN TICKER STRIP
+    ===================================================================== */
+    .ticker-bar {
+      display: flex; align-items: center; gap: 10px; overflow-x: auto;
+      padding: 4px 2px 14px; margin-bottom: 10px; scrollbar-width: thin;
+    }
+    .coin-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 14px; flex-shrink: 0;
+      box-shadow: var(--shadow-xs); transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .coin-pill:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .coin-svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .coin-sym { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; line-height: 1.1; }
+    .coin-name { font-size: 0.69rem; color: var(--text-muted); }
+    .coin-price { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; text-align: left; }
+    .coin-chg { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-align: left; }
+    .chg-up { color: var(--emerald); }
+    .chg-dn { color: var(--rose); }
+    .ticker-status {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 0.72rem; font-weight: 700; color: var(--text-muted); flex-shrink: 0;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); animation: liveBlink 1.8s infinite; }
+
+    /* =====================================================================
+       UPGRADED DASHBOARD HERO (with Coins + Live Candle Chart Artwork)
+    ===================================================================== */
+    .dash-hero {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 52%, #065f46 100%);
+      border-radius: var(--radius-xl);
+      padding: 34px 36px; color: #fff;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 28px; align-items: center;
+      box-shadow: var(--shadow-lg); margin-bottom: 24px; position: relative; overflow: hidden;
+    }
+    .dash-hero::after {
+      content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.22), transparent 70%);
+      top: -120px; left: -90px; pointer-events: none;
+    }
+    .dash-hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 13px; border-radius: 999px; font-size: 0.77rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .dash-hero h1 { font-size: clamp(1.55rem, 2.9vw, 2.25rem); font-weight: 900; line-height: 1.32; margin-bottom: 12px; }
+    .dash-hero p { color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; margin-bottom: 22px; max-width: 530px; }
+    .hero-art { display: flex; justify-content: center; align-items: center; position: relative; z-index: 1; }
+    .hero-art svg { width: 100%; max-width: 390px; height: auto; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.28)); }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 28px; }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 17px 19px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-xs);
+    }
+    .kpi-icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; }
+    .kpi-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    .kpi-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .kpi-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .kpi-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .kpi-val { font-size: 1.28rem; font-weight: 900; line-height: 1.2; }
+    .kpi-label { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+
+    .ring-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 52px; height: 52px; }
+    .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.73rem; font-weight: 800; color: var(--blue); }
+
+    /* Section Header */
+    .dash-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .dash-sec-head h2 { font-size: 1.22rem; font-weight: 900; }
+    .dash-sec-head p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* PLATFORM HUBS GRID (New Super Sections!) */
+    .hubs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 32px; }
+    .hub-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: var(--shadow-xs);
+      position: relative; overflow: hidden;
+    }
+    .hub-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .hub-card.live { border-color: var(--emerald-border); }
+    .hub-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hub-icon-wrap {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hub-card h3 { font-size: 0.96rem; font-weight: 800; line-height: 1.38; }
+    .hub-card p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.58; flex: 1; }
+    .hub-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.76rem; font-weight: 700;
+    }
+
+    /* Placeholder Hub View Layout */
+    .hub-hero {
+      border-radius: var(--radius-xl); padding: 30px 32px; margin-bottom: 22px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-hero h1 { font-size: clamp(1.38rem, 2.4vw, 1.85rem); font-weight: 900; margin: 10px 0 8px; }
+    .hub-hero p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 16px; }
+    .hub-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .hub-feat-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-xs);
+    }
+    .hub-feat-card h4 { font-size: 0.95rem; font-weight: 800; }
+    .hub-feat-card p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* Chapter Cards Grid */
+    .chapters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-xs);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+    }
+    .chapter-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .chapter-card.unlocked { border-color: var(--blue-border); box-shadow: 0 10px 28px -14px rgba(37, 99, 235, 0.28); }
+    .chapter-cover { height: 118px; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; overflow: hidden; }
+    .cover-blue { background: linear-gradient(135deg, #dbeafe, #e0e7ff); color: #1d4ed8; }
+    .cover-emerald { background: linear-gradient(135deg, #d1fae5, #cffafe); color: #047857; }
+    .cover-indigo { background: linear-gradient(135deg, #e0e7ff, #ede9fe); color: #4338ca; }
+    .cover-amber { background: linear-gradient(135deg, #fef3c7, #ffedd5); color: #b45309; }
+    .cover-rose { background: linear-gradient(135deg, #ffe4e6, #fce7f3); color: #be123c; }
+
+    [data-theme="dark"] .cover-blue { background: linear-gradient(135deg, rgba(37,99,235,0.28), rgba(79,70,229,0.22)); color: #93c5fd; }
+    [data-theme="dark"] .cover-emerald { background: linear-gradient(135deg, rgba(5,150,105,0.28), rgba(8,145,178,0.22)); color: #6ee7b7; }
+    [data-theme="dark"] .cover-indigo { background: linear-gradient(135deg, rgba(79,70,229,0.28), rgba(124,58,237,0.22)); color: #c4b5fd; }
+    [data-theme="dark"] .cover-amber { background: linear-gradient(135deg, rgba(217,119,6,0.28), rgba(234,88,12,0.22)); color: #fcd34d; }
+    [data-theme="dark"] .cover-rose { background: linear-gradient(135deg, rgba(225,29,72,0.28), rgba(190,24,93,0.22)); color: #fda4af; }
+
+    .cover-num { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.74); color: #0f172a; margin-bottom: 10px; display: inline-block; }
+    [data-theme="dark"] .cover-num { background: rgba(15, 23, 42, 0.68); color: #f8fafc; }
+    .cover-art-icon { width: 68px; height: 68px; border-radius: 20px; background: rgba(255, 255, 255, 0.68); display: grid; place-items: center; box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18); }
+    [data-theme="dark"] .cover-art-icon { background: rgba(15, 23, 42, 0.55); }
+
+    .chapter-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .chapter-body h3 { font-size: 1rem; font-weight: 800; line-height: 1.45; }
+    .chapter-body p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+    .chapter-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--text-muted); }
+
+    /* =====================================================================
+       CHAPTER WORKSPACE SHARED STYLES (Used by Chapters 1 through 10!)
+    ===================================================================== */
+    .chapter-header-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 22px 26px; margin-bottom: 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px; flex-wrap: wrap; box-shadow: var(--shadow-xs);
+    }
+    .chapter-header-card h1 { font-size: 1.38rem; font-weight: 900; margin-top: 4px; }
+    .lesson-tabs-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 18px; scrollbar-width: thin; }
+    .lesson-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary);
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+    }
+    .lesson-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .lesson-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.5); }
+    .lesson-pill.done:not(.active) { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
+
+    .lesson-panel { display: none; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 30px; box-shadow: var(--shadow-sm); animation: viewFade 0.25s ease; }
+    .lesson-panel.active { display: block; }
+    .lesson-head { margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .lesson-head h2 { font-size: 1.48rem; font-weight: 900; margin-top: 8px; margin-bottom: 6px; }
+    .lesson-head p { color: var(--text-secondary); font-size: 0.96rem; max-width: 760px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .sub-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+    .sub-card h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 6px; }
+    .sub-card p { font-size: 0.88rem; color: var(--text-secondary); }
+    .illustration-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .illustration-box svg { width: 100%; max-width: 780px; height: auto; }
+
+    .callout { margin-top: 20px; padding: 16px 18px; border-radius: var(--radius-md); display: flex; gap: 13px; align-items: flex-start; border: 1px solid var(--blue-border); background: var(--blue-soft); color: var(--text-primary); }
+    .callout.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .callout.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .callout.rose { background: var(--rose-soft); border-color: var(--rose-border); }
+    .callout h4 { font-size: 0.91rem; font-weight: 800; margin-bottom: 2px; }
+    .callout p { font-size: 0.86rem; color: var(--text-secondary); }
+
+    .segmented { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--bg-muted); border: 1px solid var(--border); gap: 4px; margin-bottom: 20px; }
+    .seg-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 9px; border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .seg-btn.active { background: var(--bg-surface); color: var(--blue); box-shadow: var(--shadow-xs); }
+
+    .metric-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .metric-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .metric-card span { font-size: 0.76rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .metric-card strong { font-size: 0.94rem; font-weight: 800; }
+    .text-bad { color: var(--rose); }
+    .text-good { color: var(--emerald); }
+
+    .lesson-footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .lab-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .blocks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .block-card { background: var(--bg-subtle); border: 1.5px solid var(--emerald-border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 11px; transition: all 0.22s ease; }
+    .block-card.invalid { border-color: var(--rose); background: var(--rose-soft); }
+    .block-head { display: flex; justify-content: space-between; align-items: center; }
+
+    .field label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .input, .textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font-family: inherit; font-size: 0.86rem; outline: none; }
+    .input:focus, .textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    .textarea { resize: vertical; min-height: 64px; }
+
+    .hash-box { font-family: var(--font-mono); font-size: 0.72rem; direction: ltr; text-align: left; padding: 7px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary); word-break: break-all; }
+    .block-card:not(.invalid) .hash-box.cur { color: var(--emerald); border-color: var(--emerald-border); }
+    .block-card.invalid .hash-box.cur { color: var(--rose); border-color: var(--rose-border); }
+
+    .seed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .seed-pill { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; direction: ltr; }
+    .seed-pill span:first-child { color: var(--text-muted); }
+    .seed-pill span:last-child { font-weight: 700; }
+    .blur-secret { filter: blur(6px); user-select: none; }
+
+    .net-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .net-tab { padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary); font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .net-tab.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+    .secret-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px; }
+    .secret-card.open { border-color: var(--amber-border); background: var(--amber-soft); }
+    .secret-btn { width: 100%; background: transparent; border: none; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: right; font-family: inherit; color: var(--text-primary); cursor: pointer; }
+    .secret-num { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--amber); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .secret-body { display: none; padding: 0 20px 18px; font-size: 0.9rem; color: var(--text-secondary); }
+    .secret-card.open .secret-body { display: block; }
+    .secret-tip { margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); font-size: 0.84rem; }
+
+    .phone-mock { background: var(--bg-subtle); border: 2px solid var(--border-strong); border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-sm); }
+    .phone-notch { width: 72px; height: 5px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 2px; }
+    .phone-header { display: flex; align-items: center; gap: 9px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .phone-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); flex-shrink: 0; }
+    .chat-bubble { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px 14px 4px 14px; padding: 12px 13px; font-size: 0.84rem; color: var(--text-primary); line-height: 1.65; }
+    .scam-fb { display: none; font-size: 0.82rem; padding: 10px 12px; border-radius: 10px; }
+    .scam-fb.show { display: block; }
+    .scam-fb.ok { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+    .scam-fb.bad { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+    .mission-row { display: flex; align-items: flex-start; gap: 14px; padding: 15px 18px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; transition: all 0.18s ease; }
+    .mission-row:hover { border-color: var(--blue-border); }
+    .mission-row.done { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .check-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border-strong); display: grid; place-items: center; color: transparent; flex-shrink: 0; margin-top: 2px; }
+    .mission-row.done .check-box { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .mission-row.done .m-title { text-decoration: line-through; color: var(--text-muted); }
+
+    .quiz-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 14px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .quiz-opt { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary); font-family: inherit; font-size: 0.86rem; text-align: right; cursor: pointer; transition: all 0.16s ease; }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--blue); color: var(--text-primary); }
+    .quiz-opt.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); font-weight: 700; }
+    .quiz-exp { display: none; margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary); background: var(--bg-surface); padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); }
+    .quiz-exp.show { display: block; }
+
+    .cert-banner { display: none; margin-top: 20px; padding: 24px; border-radius: var(--radius-xl); background: linear-gradient(135deg, #ecfdf5, #eff6ff); border: 1.5px solid var(--emerald-border); align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    [data-theme="dark"] .cert-banner { background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(37,99,235,0.16)); }
+    .cert-banner.show { display: flex; }
+
+    .toast-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 120; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: var(--text-primary); color: var(--bg-surface); padding: 11px 16px; border-radius: 11px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 9px; box-shadow: var(--shadow-lg); animation: viewFade 0.22s ease; }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .hubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chapters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .blocks-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .sidebar-close { display: inline-flex; }
+      .main-area { margin-right: 0; }
+      .menu-toggle { display: inline-flex; }
+      .dash-hero, .hub-hero { grid-template-columns: 1fr; }
+      .hero-art { display: none; }
+      .hub-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .content-pad { padding: 16px 13px 32px; }
+      .topbar { padding: 0 14px; }
+      .hubs-grid, .hub-preview-grid, .chapters-grid, .grid-2, .grid-3, .quiz-opts, .metric-strip { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .seed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-panel { padding: 20px 16px; }
+      .dash-hero { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Crisp Vector Icon Sprite (Zero Emojis) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-candle" viewBox="0 0 24 24"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v4"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v6"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.66 5.66-1.41 1.41m12.73-12.73-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Persistent RTL Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-link" id="brandGoHome">
+          <div class="brand-logo">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3L27 9.3V22.7L16 29L5 22.7V9.3L16 3Z" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"/>
+              <path d="M10 19.5l4.2-5.5 3.4 3.4L22 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">آکادمی کریپتو</div>
+            <div class="brand-tag"><span class="brand-pro-dot"></span>پلتفرم جامع CryptoPro</div>
+          </div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="بستن منو">
+          <svg class="icon icon-sm"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div>
+          <div class="side-group-title">بخش‌های پلتفرم</div>
+          <div class="side-nav">
+            <button class="side-item active" id="navDashboard">
+              <span class="side-item-left"><svg class="icon icon-sm"><use href="#i-home"></use></svg><span class="side-item-text">داشبورد اصلی</span></span>
+            </button>
+            <div id="sideHubsNav" style="display:flex;flex-direction:column;gap:3px"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-group-title">فصل‌های دوره (۰ تا ۱۰۰)</div>
+          <div class="side-nav">
+            <div id="sideUnlockedNav" style="display:flex;flex-direction:column;gap:3px"></div>
+          </div>
+        </div>
+
+        <div id="sideLessonsGroup">
+          <div class="side-group-title">درس‌های فصل اول</div>
+          <div class="side-nav" id="sideLessonsNav"></div>
+        </div>
+
+        <div>
+          <div class="side-group-title">فصل‌های بعدی</div>
+          <div class="side-nav" id="sideUpcomingNav"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="side-progress-box">
+          <div class="side-progress-top">
+            <span>پیشرفت کل دوره</span>
+            <span id="sideProgressPct">۰٪</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="sideProgressBar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg class="icon icon-sm"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="breadcrumbs" id="breadcrumbs">
+            <strong>داشبورد اصلی پلتفرم</strong>
+          </div>
+        </div>
+        <div class="topbar-left">
+          <button class="btn btn-secondary btn-sm" id="btnBackDashTop" style="display:none">
+            <svg class="icon icon-sm"><use href="#i-arrow-right"></use></svg>
+            بازگشت به داشبورد
+          </button>
+          <button class="icon-btn" id="themeToggle" title="تغییر تم روشن / تاریک" aria-label="تغییر تم">
+            <svg class="icon icon-sm" id="themeIcon"><use href="#i-moon"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-pad">
+        <!-- ================================================================
+             VIEW 1: UPGRADED PLATFORM DASHBOARD
+        ================================================================ -->
+        <section class="view active" id="viewDashboard">
+          <!-- Market Coin Ticker Strip -->
+          <div class="ticker-bar" id="coinTickerBar">
+          </div>
+
+          <!-- Upgraded Branded Hero Banner with Coins & Animated Trading Chart -->
+          <div class="dash-hero">
+            <div style="position:relative;z-index:1">
+              <div class="dash-hero-badge">
+                <svg class="icon icon-sm"><use href="#i-sparkles"></use></svg>
+                آکادمی کریپتو • آموزش، تحلیل، ابزار، اخبار و شبیه‌سازی در یک‌جا
+              </div>
+              <h1>همه‌چیز برای تسلط واقعی بر بازار ارزهای دیجیتال</h1>
+              <p>
+                بخش اول پلتفرم (<strong>دوره جامع ۱۰ فصلی ۰ تا ۱۰۰</strong>) اکنون کامل و آماده است. به‌زودی دایرة‌المعارف انیمیشن‌دار کندل‌ها، ابزارهای حرفه‌ای تحلیل، ماشین‌حساب‌ها، اخبار زنده بازار و شبیه‌ساز ترید نیز اینجا فعال می‌شوند.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <button class="btn btn-white" id="heroStartBtn">
+                  شروع یا ادامه دوره
+                  <svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg>
+                </button>
+                <a href="#platformHubsSection" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28)">
+                  بخش‌های جدید پلتفرم
+                </a>
+              </div>
+            </div>
+
+            <!-- Rich Custom SVG Artwork: Coins + Live Candlestick Terminal -->
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 420 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Main Trading Terminal Card -->
+                <rect x="34" y="28" width="318" height="190" rx="22" fill="#0f172a" fill-opacity="0.92" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                <rect x="54" y="48" width="76" height="10" rx="5" fill="#94a3b8" fill-opacity="0.5"/>
+                <rect x="54" y="64" width="46" height="7" rx="3.5" fill="#10b981"/>
+                <rect x="276" y="46" width="56" height="22" rx="11" fill="#10b981" fill-opacity="0.22"/>
+                <text x="304" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#34d399">+4.8%</text>
+                <!-- Subtle chart grid -->
+                <path d="M54 110H332M54 146H332M54 182H332" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 4"/>
+                <!-- Animated Candles -->
+                <line x1="74" y1="152" x2="74" y2="196" stroke="#10b981" stroke-width="2"/><rect x="67" y="160" width="14" height="26" rx="3" fill="#10b981"/>
+                <line x1="108" y1="138" x2="108" y2="180" stroke="#10b981" stroke-width="2"/><rect x="101" y="146" width="14" height="22" rx="3" fill="#10b981"/>
+                <line x1="142" y1="144" x2="142" y2="178" stroke="#f43f5e" stroke-width="2"/><rect x="135" y="150" width="14" height="18" rx="3" fill="#f43f5e"/>
+                <line x1="176" y1="120" x2="176" y2="168" stroke="#10b981" stroke-width="2"/><rect x="169" y="128" width="14" height="30" rx="3" fill="#10b981"/>
+                <line x1="210" y1="104" x2="210" y2="146" stroke="#10b981" stroke-width="2"/><rect x="203" y="114" width="14" height="24" rx="3" fill="#10b981"/>
+                <line x1="244" y1="108" x2="244" y2="142" stroke="#f43f5e" stroke-width="2"/><rect x="237" y="116" width="14" height="16" rx="3" fill="#f43f5e"/>
+                <line x1="278" y1="84" x2="278" y2="132" stroke="#10b981" stroke-width="2"/><rect x="271" y="92" width="14" height="28" rx="3" fill="#10b981"/>
+                <line x1="312" y1="74" x2="312" y2="112" stroke="#38bdf8" stroke-width="2"/><rect x="305" y="80" width="14" height="24" rx="3" fill="#38bdf8"/>
+                <!-- Trend Overlay -->
+                <path class="anim-draw" d="M62 178 C110 156, 165 142, 210 120 S275 96, 320 76" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Floating BTC Coin -->
+                <g class="anim-float" transform="translate(332,12)">
+                  <circle cx="32" cy="32" r="30" fill="#F7931A" stroke="#fff" stroke-width="2.5"/>
+                  <text x="32" y="42" text-anchor="middle" font-family="JetBrains Mono" font-size="28" font-weight="800" fill="#fff">₿</text>
+                </g>
+
+                <!-- Floating ETH Coin -->
+                <g class="anim-float-2" transform="translate(4,168)">
+                  <circle cx="28" cy="28" r="26" fill="#627EEA" stroke="#fff" stroke-width="2.5"/>
+                  <polygon points="28,11 17,29 28,35 39,29" fill="#fff"/>
+                  <polygon points="28,38 17,32 28,46 39,32" fill="#e2e8f0"/>
+                </g>
+
+                <!-- Floating USDT Coin -->
+                <g class="anim-float" transform="translate(336,192)">
+                  <circle cx="24" cy="24" r="22" fill="#26A17B" stroke="#fff" stroke-width="2.2"/>
+                  <text x="24" y="31" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#fff">₮</text>
+                </g>
+
+                <!-- Floating SOL Pill -->
+                <g class="anim-float-2" transform="translate(12,18)">
+                  <rect width="106" height="36" rx="18" fill="#ffffff" fill-opacity="0.96"/>
+                  <circle cx="20" cy="18" r="11" fill="#0f172a"/>
+                  <path d="M14 14h12l-2 2.5H12zm0 5h12l-2 2.5H12zm0 5h12l-2 2.5H12z" fill="#14F195" transform="scale(0.85) translate(3,1.5)"/>
+                  <text x="64" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#0f172a">SOL / USD</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI Summary Row (Global across ALL 10 Chapters!) -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 52 52">
+                  <circle cx="26" cy="26" r="21" stroke="var(--bg-muted)" stroke-width="5" fill="none"></circle>
+                  <circle id="dashRingCircle" cx="26" cy="26" r="21" stroke="var(--blue)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132" style="transition:stroke-dashoffset 0.55s ease"></circle>
+                </svg>
+                <div class="ring-label" id="dashRingPct">۰٪</div>
+              </div>
+              <div>
+                <div class="kpi-val" id="kpiLessonsDone">۰ از ۱۰۱</div>
+                <div class="kpi-label">پیشرفت کل درس‌ها (۱۰ فصل)</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon emerald"><svg class="icon"><use href="#i-check-circle"></use></svg></div>
+              <div>
+                <div class="kpi-val" id="kpiMissions">۰ از ۵</div>
+                <div class="kpi-label">مأموریت‌های تکمیل‌شده</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon amber"><svg class="icon"><use href="#i-award"></use></svg></div>
+              <div>
+                <div class="kpi-val" id="kpiBestQuiz">—</div>
+                <div class="kpi-label">میانگین نمرات آزمون‌ها</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon indigo"><svg class="icon"><use href="#i-book"></use></svg></div>
+              <div>
+                <div class="kpi-val" id="kpiActiveChapters">۱۰ از ۱۰</div>
+                <div class="kpi-label">فصل‌های فعال دوره</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEW: Platform Hubs & Tools Suite -->
+          <div id="platformHubsSection">
+            <div class="dash-sec-head">
+              <div>
+                <h2>بخش‌های تخصصی پلتفرم آکادمی کریپتو</h2>
+                <p>دوره جامع کامل شده است — بخش‌های جدید تحلیل، کندل‌ها، ابزارها و اخبار آماده پر شدن در مراحل بعدی هستند.</p>
+              </div>
+              <span class="chip chip-indigo">۸ بخش اصلی</span>
+            </div>
+            <div class="hubs-grid" id="platformHubsGrid"></div>
+          </div>
+
+          <!-- Chapters Grid (Section 1: The Complete 0-100 Course) -->
+          <div id="chaptersSection">
+            <div class="dash-sec-head">
+              <div>
+                <h2>بخش اول: دوره جامع ۰ تا ۱۰۰ (تکمیل‌شده)</h2>
+                <p>برای مطالعه و تمرین، روی هر یک از فصل‌های زیر کلیک کنید.</p>
+              </div>
+              <span class="chip chip-emerald">۱۰ فصل فعال</span>
+            </div>
+            <div class="chapters-grid" id="chaptersGrid"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Placeholder Hub Container (Filled on click) -->
+        <section class="view" id="viewHubPlaceholder"></section>
+
+        <!-- ================================================================
+             VIEW 2: CHAPTER 1 DEDICATED WORKSPACE (Preserved 100%)
+        ================================================================ -->
+        <section class="view" id="viewChapter1">
+          <div class="chapter-header-card">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="chip chip-blue">فصل ۱ از ۱۰</span>
+                <span class="chip chip-emerald" id="ch1StatusBadge">شروع از صفر</span>
+              </div>
+              <h1>مبانی کریپتو و درک واقعی بلاکچین</h1>
+            </div>
+            <div style="min-width:200px">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px">
+                <span>پیشرفت این فصل</span>
+                <span id="ch1ProgressText">۰٪</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="ch1ProgressBar" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="lesson-tabs-strip" id="lessonTabsStrip"></div>
+
+          <!-- LESSON 1 -->
+          <div class="lesson-panel active" data-lesson-panel="0">
+            <div class="lesson-head">
+              <span class="chip chip-blue">درس ۱ از ۹ • مفهوم پایه</span>
+              <h2>پول چیست و چرا اصلاً کریپتو ساخته شد؟</h2>
+              <p>قبل از خرید اولین دالر دیجیتال، باید بفهمید مشکل سیستم سنتی دقیقاً چیست و چرا بلاکچین برای میلیون‌ها نفر در جهان و به‌خصوص افغانستان یک تحول واقعی است.</p>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn active" data-compare="bank"><svg class="icon icon-sm"><use href="#i-building"></use></svg>سیستم بانکی و حواله سنتی</button>
+              <button class="seg-btn" data-compare="crypto"><svg class="icon icon-sm"><use href="#i-zap"></use></svg>انتقال مستقیم کریپتو</button>
+            </div>
+            <div class="illustration-box" id="moneySvgBox"></div>
+            <div class="metric-strip" id="moneyMetrics"></div>
+            <div class="callout">
+              <svg class="icon" style="color:var(--blue);margin-top:2px"><use href="#i-info"></use></svg>
+              <div>
+                <h4>چرا این موضوع در افغانستان فوق‌العاده مهم است؟</h4>
+                <p>در سیستم بانکی جهانی، ارسال و دریافت پول بین‌المللی معمولاً با محدودیت، تعطیلی و کارمزد بالا همراه است. با کریپتو، تنها با یک گوشی هوشمند و اینترنت می‌توانید ارزش پول خود را به شکل دالر دیجیتال (<span class="ltr mono">USDT / USDC</span>) نگه دارید و در چند دقیقه به هر نقطه دنیا انتقال دهید.</p>
+              </div>
+            </div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 2 -->
+          <div class="lesson-panel" data-lesson-panel="1">
+            <div class="lesson-head">
+              <span class="chip chip-emerald">درس ۲ از ۹ • آزمایشگاه زنده #۱</span>
+              <h2>بلاکچین دقیقاً چگونه کار می‌کند؟</h2>
+              <p>بلاکچین یعنی یک دفتر کل مشترک روی هزاران کمپیوتر در کل دنیا. هر صفحه (بلاک) یک اثر انگشت ریاضی به نام <strong>هش (<span class="ltr mono">Hash</span>)</strong> دارد. یک حرف از بلاک #۱ را عوض کنید تا به چشم ببینید چطور زنجیره می‌شکند!</p>
+            </div>
+            <div class="illustration-box">
+              <svg viewBox="0 0 720 155" fill="none">
+                <path d="M120 78 L250 40 L360 78 L470 40 L600 78 L470 118 L360 78 L250 118 Z" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 5"/>
+                <g transform="translate(86,44)"><rect width="68" height="68" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><rect x="18" y="20" width="32" height="22" rx="4" fill="#2563eb"/><rect x="26" y="45" width="16" height="4" rx="2" fill="#2563eb"/><text x="34" y="88" text-anchor="middle" font-size="11" font-family="Vazirmatn" fill="var(--text-secondary)" font-weight="700">کابل</text></g>
+                <g transform="translate(216,12)"><rect width="60" height="56" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><rect x="16" y="16" width="28" height="19" rx="3" fill="#059669"/><rect x="22" y="38" width="16" height="4" rx="2" fill="#059669"/><text x="30" y="74" text-anchor="middle" font-size="11" font-family="Vazirmatn" fill="var(--text-secondary)" font-weight="700">لندن</text></g>
+                <g transform="translate(324,42)"><rect width="72" height="72" rx="18" fill="#4f46e5"/><rect x="20" y="20" width="32" height="24" rx="5" fill="#fff"/><path d="M27 32h18M27 37h11" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/><text x="36" y="92" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="var(--text-primary)" font-weight="800">دفتر کل یکسان</text></g>
+                <g transform="translate(442,12)"><rect width="60" height="56" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><rect x="16" y="16" width="28" height="19" rx="3" fill="#059669"/><rect x="22" y="38" width="16" height="4" rx="2" fill="#059669"/><text x="30" y="74" text-anchor="middle" font-size="11" font-family="Vazirmatn" fill="var(--text-secondary)" font-weight="700">توکیو</text></g>
+                <g transform="translate(566,44)"><rect width="68" height="68" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><rect x="18" y="20" width="32" height="22" rx="4" fill="#2563eb"/><rect x="26" y="45" width="16" height="4" rx="2" fill="#2563eb"/><text x="34" y="88" text-anchor="middle" font-size="11" font-family="Vazirmatn" fill="var(--text-secondary)" font-weight="700">نیویورک</text></g>
+              </svg>
+            </div>
+            <div class="lab-bar">
+              <span class="chip chip-emerald" id="chainStatusBadge" style="padding:7px 14px;font-size:0.82rem"><svg class="icon icon-sm"><use href="#i-shield"></use></svg><span id="chainStatusText">زنجیره معتبر و ایمن است</span></span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-rose btn-sm" id="btnTamper"><svg class="icon icon-sm"><use href="#i-alert"></use></svg>دستکاری بلاک #۱</button>
+                <button class="btn btn-emerald btn-sm" id="btnMineAll"><svg class="icon icon-sm"><use href="#i-hammer"></use></svg>ماین و ترمیم زنجیره</button>
+                <button class="btn btn-secondary btn-sm" id="btnResetChain"><svg class="icon icon-sm"><use href="#i-refresh"></use></svg>بازنشانی</button>
+              </div>
+            </div>
+            <div class="blocks-grid" id="blockchainGrid"></div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 3 -->
+          <div class="lesson-panel" data-lesson-panel="2">
+            <div class="lesson-head">
+              <span class="chip chip-blue">درس ۳ از ۹ • آزمایشگاه زنده #۲</span>
+              <h2>کلید عمومی، کلید خصوصی و ۱۲ کلمه بازیابی</h2>
+              <p>مهم‌ترین قاعده امنیت در کل کریپتو! مثال بصری صندوق پستی را ببینید و بعد یک کیف پول کاملاً آزمایشی بسازید.</p>
+            </div>
+            <div class="grid-3" style="margin-bottom:22px">
+              <div class="sub-card" style="text-align:center"><svg width="84" height="68" viewBox="0 0 84 68" fill="none" style="margin-bottom:8px"><rect x="14" y="14" width="56" height="44" rx="10" fill="#dbeafe"/><rect x="24" y="24" width="36" height="6" rx="3" fill="#2563eb"/><rect x="24" y="36" width="24" height="6" rx="3" fill="#60a5fa"/><circle cx="62" cy="18" r="10" fill="#059669"/><path d="M58 18l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><h3>آدرس عمومی</h3><p>مثل شماره حساب یا صندوق پستی. برای دریافت پول با خیال راحت به دیگران می‌دهید.</p></div>
+              <div class="sub-card" style="text-align:center"><svg width="84" height="68" viewBox="0 0 84 68" fill="none" style="margin-bottom:8px"><circle cx="30" cy="34" r="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/><circle cx="30" cy="34" r="5" fill="#e11d48"/><path d="M46 34h24M62 34v10M54 34v7" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/></svg><h3>کلید خصوصی</h3><p>مثل کلید اصلی گاوصندوق. هر کس داشته باشد تمام پول شما را بدون اجازه می‌برد.</p></div>
+              <div class="sub-card" style="text-align:center"><svg width="84" height="68" viewBox="0 0 84 68" fill="none" style="margin-bottom:8px"><rect x="18" y="8" width="48" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="26" y="18" width="14" height="5" rx="2" fill="#d97706"/><rect x="44" y="18" width="14" height="5" rx="2" fill="#d97706" opacity="0.5"/><rect x="26" y="29" width="14" height="5" rx="2" fill="#d97706" opacity="0.5"/><rect x="44" y="29" width="14" height="5" rx="2" fill="#d97706"/><rect x="26" y="40" width="14" height="5" rx="2" fill="#d97706"/><rect x="44" y="40" width="14" height="5" rx="2" fill="#d97706" opacity="0.5"/></svg><h3>۱۲ یا ۲۴ کلمه بازیابی</h3><p>نسخه خوانای کلید خصوصی. فقط روی کاغذ بنویسید و در جای امن پنهان کنید.</p></div>
+            </div>
+            <div class="sub-card">
+              <div class="lab-bar">
+                <div><h3 style="margin:0">شبیه‌ساز ساخت کیف پول و امضای تراکنش</h3><p style="font-size:0.8rem;color:var(--text-muted)">صرفاً آموزشی و آزمایشی — هرگز پول واقعی به این آدرس نفرستید.</p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-primary btn-sm" id="btnGenWallet"><svg class="icon icon-sm"><use href="#i-sparkles"></use></svg>ساخت کیف پول جدید</button>
+                  <button class="btn btn-secondary btn-sm" id="btnTogglePriv"><svg class="icon icon-sm"><use href="#i-eye"></use></svg><span id="togglePrivText">نمایش کلید خصوصی</span></button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:700;color:var(--amber)">۱۲ کلمه بازیابی (محرمانه):</div>
+                  <div class="seed-grid" id="seedGrid"></div>
+                  <div style="margin-bottom:10px"><div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:4px">کلید خصوصی:</div><div class="hash-box blur-secret" id="demoPrivKey"></div></div>
+                  <div><div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--text-muted);margin-bottom:4px"><span>آدرس عمومی:</span><button class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.72rem" id="btnCopyAddr"><svg class="icon icon-sm" style="width:12px;height:12px"><use href="#i-copy"></use></svg>کاپی</button></div><div class="hash-box" style="color:var(--emerald)" id="demoPubAddr"></div></div>
+                </div>
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+                  <h4>تست امضای دیجیتال بدون افشای کلید</h4>
+                  <p style="font-size:0.83rem;color:var(--text-secondary)">وقتی پول می‌فرستید، کلید خصوصی شما روی اینترنت ارسال نمی‌شود؛ فقط یک امضای ریاضی می‌سازد.</p>
+                  <div class="field"><label for="signInput">پیام تراکنش آزمایشی</label><input class="input" id="signInput" value="ارسال 25 USDT به کیف پول برادرم" /></div>
+                  <button class="btn btn-emerald btn-sm" id="btnSignTx" style="width:fit-content"><svg class="icon icon-sm"><use href="#i-shield"></use></svg>امضای تراکنش</button>
+                  <div class="field"><label>امضای تولید شده (<span id="sigStatus">آماده</span>)</label><div class="hash-box" id="demoSig" style="min-height:42px;color:var(--blue)">برای مشاهده امضا کلیک کنید.</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 4 -->
+          <div class="lesson-panel" data-lesson-panel="3">
+            <div class="lesson-head"><span class="chip chip-emerald">درس ۴ از ۹ • آزمایشگاه زنده #۳</span><h2>تفاوت کوین و توکن + انتخاب صحیح شبکه</h2><p>ارسال روی شبکه اشتباه رایج‌ترین اشتباه تازه‌کارهاست.</p></div>
+            <div class="illustration-box"><svg viewBox="0 0 700 138" fill="none"><rect x="24" y="34" width="652" height="62" rx="16" fill="#e2e8f0"/><path d="M52 65H648" stroke="#fff" stroke-width="4" stroke-dasharray="18 14"/><rect x="112" y="18" width="128" height="44" rx="12" fill="#2563eb"/><text x="176" y="45" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#fff">USDT Token</text><rect x="380" y="18" width="128" height="44" rx="12" fill="#059669"/><text x="444" y="45" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#fff">USDC Token</text><rect x="230" y="102" width="240" height="28" rx="14" fill="#1e293b"/><text x="350" y="121" text-anchor="middle" font-size="12" font-family="Vazirmatn" font-weight="700" fill="#fff">کوین = جاده اصلی (مثل ETH, TRX, BNB)</text></svg></div>
+            <div class="sub-card">
+              <div class="net-tabs" id="netTabs">
+                <button class="net-tab active" data-net="TRC20">TRC20 (Tron)</button>
+                <button class="net-tab" data-net="BEP20">BEP20 (BNB)</button>
+                <button class="net-tab" data-net="ERC20">ERC20 (Ethereum)</button>
+                <button class="net-tab" data-net="ARB">Arbitrum (Layer 2)</button>
+                <button class="net-tab" data-net="TON">TON (Telegram)</button>
+              </div>
+              <div class="grid-3">
+                <div class="sub-card" style="background:var(--bg-surface)"><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);margin-bottom:8px"><span>کارمزد تخمینی</span><strong id="netFeeText" style="color:var(--amber)"></strong></div><div class="bar-track"><div class="bar-fill amber" id="netFeeBar"></div></div><p style="font-size:0.79rem;margin-top:10px" id="netGasNote"></p></div>
+                <div class="sub-card" style="background:var(--bg-surface)"><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);margin-bottom:8px"><span>سرعت تأیید</span><strong id="netSpeedText" style="color:var(--emerald)"></strong></div><div class="bar-track"><div class="bar-fill" id="netSpeedBar"></div></div><p style="font-size:0.79rem;margin-top:10px" id="netPrefixNote"></p></div>
+                <div class="sub-card" style="background:var(--bg-surface)"><div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px">بهترین کاربرد</div><strong style="font-size:0.9rem;display:block;margin-bottom:6px" id="netBestFor"></strong><p style="font-size:0.79rem" id="netWarning"></p></div>
+              </div>
+            </div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 5 -->
+          <div class="lesson-panel" data-lesson-panel="4">
+            <div class="lesson-head"><span class="chip chip-blue">درس ۵ از ۹ • آزمایشگاه زنده #۴</span><h2>توهم قیمت ارزان و حقیقت مارکت‌کپ (<span class="ltr mono">Market Cap</span>)</h2><p>عددها را عوض کنید تا به شکل بصری و ریاضی ببینید آیا قیمت هدف منطقی است یا خیر.</p></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+              <button class="btn btn-secondary btn-sm" data-preset="meme">میم‌کوین تبلیغاتی (۱۰۰ تریلیون)</button>
+              <button class="btn btn-secondary btn-sm" data-preset="mid">آلت‌کوین متوسط (۵۰۰ میلیون)</button>
+              <button class="btn btn-secondary btn-sm" data-preset="eth">اتریوم تقریبی (۱۲۰ میلیون)</button>
+              <button class="btn btn-secondary btn-sm" data-preset="btc">بیت‌کوین تقریبی (۲۰ میلیون)</button>
+            </div>
+            <div class="grid-2">
+              <div class="sub-card" style="display:flex;flex-direction:column;gap:14px">
+                <div class="field"><label for="calcPrice">قیمت فعلی هر واحد ($)</label><input type="number" step="any" id="calcPrice" class="input mono" value="0.0001" /></div>
+                <div class="field"><label for="calcSupply">تعداد کل در گردش (Supply)</label><input type="number" step="any" id="calcSupply" class="input mono" value="100000000000000" /></div>
+                <div class="field"><label for="calcTarget">قیمت هدف شما ($)</label><input type="number" step="any" id="calcTarget" class="input mono" value="1" /></div>
+                <div style="display:flex;align-items:center;gap:14px;background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:12px"><svg id="pieVisual" width="76" height="76" viewBox="0 0 80 80"></svg><div style="font-size:0.82rem;color:var(--text-secondary)"><strong>تصویرسازی عرضه:</strong><br/><span id="pieCaption"></span></div></div>
+              </div>
+              <div class="sub-card" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+                <div><span style="font-size:0.8rem;color:var(--text-muted)">مارکت‌کپ فعلی</span><div class="mono" style="font-size:1.7rem;font-weight:900;color:var(--blue);text-align:right" id="resCurCap">$10B</div></div>
+                <div style="border-top:1px solid var(--border);padding-top:14px"><span style="font-size:0.8rem;color:var(--text-muted)">مارکت‌کپ لازم برای قیمت هدف</span><div class="mono" style="font-size:1.7rem;font-weight:900;color:var(--amber);text-align:right" id="resTarCap">$100T</div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px"><span>مقایسه با کل بیت‌کوین (~$1.8T)</span><strong class="mono" id="resMult">55.5x</strong></div><div class="bar-track" style="height:11px"><div class="bar-fill rose" id="resBar" style="width:100%"></div></div></div>
+                <div id="resVerdict" class="chip chip-rose" style="width:fit-content;padding:7px 14px;font-size:0.84rem"></div>
+                <p id="resExplain" style="font-size:0.85rem;color:var(--text-secondary)"></p>
+              </div>
+            </div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 6 -->
+          <div class="lesson-panel" data-lesson-panel="5">
+            <div class="lesson-head"><span class="chip chip-amber">درس ۶ از ۹ • بخش طلایی</span><h2>۵ راز و ترفند حرفه‌ای که قبل از اولین خرید باید بدانید</h2></div>
+            <div id="secretsContainer"></div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 7 -->
+          <div class="lesson-panel" data-lesson-panel="6">
+            <div class="lesson-head"><span class="chip chip-rose">درس ۷ از ۹ • چالش تعاملی</span><h2>شبیه‌ساز تشخیص کلاهبرداری (روی پیام‌های واقعی)</h2></div>
+            <div style="margin-bottom:14px"><span class="chip chip-emerald" id="scamScoreChip" style="font-size:0.84rem;padding:6px 14px">امتیاز شما: ۰ از ۳</span></div>
+            <div class="grid-3" id="scamPhonesGrid"></div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 8 -->
+          <div class="lesson-panel" data-lesson-panel="7">
+            <div class="lesson-head"><span class="chip chip-emerald">درس ۸ از ۹ • تمرین عملی</span><h2>مأموریت‌های عملی فصل اول</h2></div>
+            <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:0.83rem;font-weight:700;margin-bottom:6px"><span>پیشرفت مأموریت‌ها</span><span id="missionPct">۰٪</span></div><div class="bar-track" style="height:10px"><div class="bar-fill" id="missionBar" style="width:0%"></div></div></div>
+            <div style="display:flex;flex-direction:column;gap:10px" id="missionsList"></div>
+            <div class="cert-banner" id="certBanner">
+              <div style="display:flex;align-items:center;gap:16px"><svg width="58" height="58" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="28" r="22" fill="#059669"/><circle cx="32" cy="28" r="16" fill="#10b981"/><path d="M24 28l5 5 11-11" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 46l-4 14 14-7 14 7-4-14" fill="#2563eb"/></svg><div><h3 style="font-size:1.1rem;font-weight:900">آفرین! تمام مأموریت‌های فصل ۱ تکمیل شد</h3><p style="font-size:0.86rem;color:var(--text-secondary)">حالا می‌توانید در آزمون نهایی شرکت کنید.</p></div></div>
+              <button class="btn btn-emerald btn-sm" id="btnGoToQuizFromBanner">رفتن به آزمون نهایی</button>
+            </div>
+            <div class="lesson-footer"></div>
+          </div>
+
+          <!-- LESSON 9 -->
+          <div class="lesson-panel" data-lesson-panel="8">
+            <div class="lesson-head"><span class="chip chip-blue">درس ۹ از ۹ • آزمون نهایی</span><h2>آزمون سنجش تسلط فصل اول (۶ سوال کاربردی)</h2></div>
+            <div id="quizWrap"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+              <button class="btn btn-primary" id="btnGradeQuiz"><svg class="icon icon-sm"><use href="#i-check-circle"></use></svg>بررسی پاسخ‌ها و دیدن نمره</button>
+              <button class="btn btn-secondary" id="btnResetQuiz"><svg class="icon icon-sm"><use href="#i-refresh"></use></svg>شروع مجدد</button>
+            </div>
+            <div class="cert-banner" id="quizResultBanner"><div><h3 id="quizResultTitle" style="font-size:1.12rem;font-weight:900"></h3><p id="quizResultDesc" style="font-size:0.88rem;color:var(--text-secondary)"></p></div><div style="font-size:2rem;font-weight:900;color:var(--emerald)" id="quizResultPct"></div></div>
+            <div class="lesson-footer"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    /* =====================================================================
+       Core Utilities & Pure-JS SHA-256
+    ===================================================================== */
+    const toFa = v => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    function toast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<svg class="icon icon-sm" style="color:#10b981"><use href="#i-check-circle"></use></svg><span>${msg}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 2800);
+    }
+
+    function sha256(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const utf8 = unescape(encodeURIComponent(ascii));
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let i, j, result = '';
+      const words = [], bl = utf8.length * 8;
+      let hash = sha256.h = sha256.h || [];
+      const k = sha256.k = sha256.k || [];
+      let pc = k.length, comp = {};
+      for (let c = 2; pc < 64; c++) {
+        if (!comp[c]) {
+          for (i = 0; i < 313; i += c) comp[i] = c;
+          hash[pc] = (mathPow(c, 0.5) * maxWord) | 0;
+          k[pc++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+        }
+      }
+      let msg = utf8 + '\x80';
+      while (msg.length % 64 - 56) msg += '\x00';
+      for (i = 0; i < msg.length; i++) words[i >> 2] |= msg.charCodeAt(i) << ((3 - i) % 4) * 8;
+      words[words.length] = (bl / maxWord) | 0;
+      words[words.length] = bl;
+      for (j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), old = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+          const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(t1 + t2) | 0].concat(hash);
+          hash[4] = (hash[4] + t1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+      return result;
+    }
+
+    /* =====================================================================
+       App State & Persistence
+    ===================================================================== */
+    const KEYS = {
+      theme: 'crypto_v2_theme',
+      lessons: 'crypto_v2_ch1_lessons',
+      missions: 'crypto_v2_ch1_missions',
+      quizBest: 'crypto_v2_ch1_quiz_best'
+    };
+
+    const lessonMeta = [
+      { title: 'پول و چرا کریپتو؟', icon: 'i-globe' },
+      { title: 'بلاکچین زنده', icon: 'i-cube' },
+      { title: 'کلید و امضا', icon: 'i-key' },
+      { title: 'کوین، توکن و شبکه', icon: 'i-layers' },
+      { title: 'مارکت‌کپ واقعی', icon: 'i-chart' },
+      { title: '۵ راز حرفه‌ای', icon: 'i-sparkles' },
+      { title: 'تشخیص کلاهبرداری', icon: 'i-shield-alert' },
+      { title: 'مأموریت‌های عملی', icon: 'i-target' },
+      { title: 'آزمون نهایی', icon: 'i-award' }
+    ];
+
+    let currentView = 'dashboard';
+    let currentLesson = 0;
+    let doneLessons = new Set(JSON.parse(localStorage.getItem(KEYS.lessons) || '[]'));
+    let doneMissions = new Set(JSON.parse(localStorage.getItem(KEYS.missions) || '[]'));
+    let chaptersList = [];
+
+    /* =====================================================================
+       Theme Toggle
+    ===================================================================== */
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeIcon').querySelector('use').setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
+      localStorage.setItem(KEYS.theme, t);
+    }
+    applyTheme(localStorage.getItem(KEYS.theme) || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* =====================================================================
+       Mobile Sidebar Drawer
+    ===================================================================== */
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const closeSidebar = () => { sidebar.classList.remove('open'); backdrop.classList.remove('open'); };
+    window.closeSidebar = closeSidebar;
+    document.getElementById('menuToggle').addEventListener('click', () => { sidebar.classList.add('open'); backdrop.classList.add('open'); });
+    document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    /* =====================================================================
+       NEW: Live Market Coin Ticker (Custom Vector Logos + CoinGecko API)
+    ===================================================================== */
+    const coinDefs = [
+      { id: 'bitcoin', sym: 'BTC', name: 'بیت‌کوین', fallback: 94200, chg: 2.14, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#F7931A"/><text x="16" y="21.5" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#fff">₿</text></svg>' },
+      { id: 'ethereum', sym: 'ETH', name: 'اتریوم', fallback: 3320, chg: 1.48, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#627EEA"/><polygon points="16,6 9.5,16.5 16,20.2 22.5,16.5" fill="#fff"/><polygon points="16,22 9.5,18.2 16,26 22.5,18.2" fill="#e2e8f0"/></svg>' },
+      { id: 'solana', sym: 'SOL', name: 'سولانا', fallback: 188, chg: 4.35, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0f172a"/><path d="M9 11h14l-2.4 2.7H6.6zm0 4.2h14l-2.4 2.7H6.6zm0 4.2h14l-2.4 2.7H6.6z" fill="#14F195" transform="scale(0.84) translate(3,2.2)"/></svg>' },
+      { id: 'binancecoin', sym: 'BNB', name: 'بی‌ان‌بی', fallback: 655, chg: -0.62, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path d="M16 7l3.2 3.2L16 13.4l-3.2-3.2zm0 11.6l3.2 3.2L16 25l-3.2-3.2zm-6.8-5.8L12.4 16l-3.2 3.2L6 16zm13.6 0L26 16l-3.2 3.2-3.2-3.2zm-6.8 0.4l2.8 2.8-2.8 2.8-2.8-2.8z" fill="#fff"/></svg>' },
+      { id: 'tron', sym: 'TRX', name: 'ترون', fallback: 0.26, chg: 0.92, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#EF0027"/><path d="M8 9l15.5 3.6L14 25z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8 9l8.5 7.5 7-3.9M16.5 16.5L14 25" stroke="#fff" stroke-width="1.6"/></svg>' },
+      { id: 'tether', sym: 'USDT', name: 'تتر', fallback: 1.00, chg: 0.01, svg: '<svg class="coin-svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#26A17B"/><text x="16" y="21.5" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="800" fill="#fff">₮</text></svg>' }
+    ];
+
+    function renderTicker(pricesMap, isLive) {
+      const bar = document.getElementById('coinTickerBar');
+      const pills = coinDefs.map(c => {
+        const p = pricesMap?.[c.id]?.usd ?? c.fallback;
+        const chg = pricesMap?.[c.id]?.usd_24h_change ?? c.chg;
+        const fmt = p >= 1000 ? '$' + Math.round(p).toLocaleString('en-US') : p >= 10 ? '$' + p.toFixed(1) : '$' + p.toFixed(2);
+        return `
+          <div class="coin-pill">
+            ${c.svg}
+            <div><div class="coin-sym">${c.sym}</div><div class="coin-name">${c.name}</div></div>
+            <div style="margin-right:8px">
+              <div class="coin-price">${fmt}</div>
+              <div class="coin-chg ${chg >= 0 ? 'chg-up' : 'chg-dn'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      bar.innerHTML = `
+        ${pills}
+      `;
+    }
+    renderTicker(null, false);
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,tron,tether&vs_currencies=usd&include_24hr_change=true')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => renderTicker(data, true))
+      .catch(() => renderTicker(null, false));
+
+    /* =====================================================================
+       NEW: Multi-Section Platform Hubs (Placeholders Ready to Build!)
+    ===================================================================== */
+    const platformHubs = [
+      {
+        id: 'candles',
+        title: 'دایرة‌المعارف کامل کندل‌ها',
+        sub: 'تمام ۳۲ الگوی کندلی با انیمیشن قبل، حین و بعد از الگو + ترفندهای برداشت سود',
+        icon: 'i-candle', color: 'var(--emerald)', bg: 'var(--emerald-soft)', badge: '۳۲ الگو فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'مشاهده درس کندل‌ها در فصل ۶', jumpCh: 6,
+        features: [
+          ['انیمیشن کامل قبل → حین → بعد', 'به صورت متحرک ببینید پس از ظاهر شدن الگو قیمت چطور حرکت می‌کند.'],
+          ['۳۲ الگوی تک، دوتایی و سه‌تایی', 'همراه با ترکیب کندل‌ها (HTF Blending) و مسابقه تشخیص الگو.'],
+          ['ترفند دقیق ورود، حد ضرر و سیو سود', 'روی هر الگو مشخص می‌شود کجا معتبر است و TP/SL را کجا بگذارید.']
+        ]
+      },
+      {
+        id: 'analysis',
+        title: 'مرکز ابزارهای تحلیل و چارت',
+        sub: '۲۰ ستاپ انیمیشن‌دار SMC و کلاسیک، ترکیب اندیکاتورها، فیبوناچی زنده و هم‌ترازی تایم‌فریم‌ها',
+        icon: 'i-chart', color: 'var(--blue)', bg: 'var(--blue-soft)', badge: '۲۰ ستاپ فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'رفتن به فصل ۶ (تکنیکال)', jumpCh: 6,
+        features: [
+          ['اسکنر تصویری ۲۰ ستاپ معاملاتی', 'مقایسه مستقیم SMC، کلاسیک، روند/پولبک و واگرایی.'],
+          ['فیبوناچی زنده (Golden Pocket & OTE)', 'ترسیم خودکار سطوح و اهداف سود روی چارت.'],
+          ['چک‌لیست روزانه تحلیل قبل از معامله', 'قالب آماده برای تحلیل منظم بدون تصمیم احساسی.']
+        ]
+      },
+      {
+        id: 'tools',
+        title: 'ماشین‌حساب‌ها و ابزارهای ترید',
+        sub: 'Position Size، PnL/ROE/Liq، DCA، مبدل AFN/USDT، کارمزد و Funding، APR/APY، FDV و خروج پله‌ای',
+        icon: 'i-calc', color: 'var(--indigo)', bg: 'var(--indigo-soft)', badge: '۸ ابزار فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'رفتن به فصل ۵ (مدیریت سرمایه)', jumpCh: 5,
+        features: [
+          ['۸ ماشین‌حساب زنده با اصطلاحات رسمی انگلیسی', 'هماهنگ با Binance، Bybit و TradingView.'],
+          ['محاسبه‌گر نرخ واقعی افغانی ↔ USDT', 'مقایسه نرخ نقدی بازار با P2P جهت کشف اسپرد پنهان.'],
+          ['برنامه خروج پله‌ای TP1 تا TP4', 'محاسبه دقیق سود ترکیبی و مدیریت ریسک.']
+        ]
+      },
+      {
+        id: 'news',
+        title: 'اخبار زنده کریپتو و تحلیل تأثیر',
+        sub: 'خبرهای تازه CoinDesk، Cointelegraph و Decrypt همراه با شاخص ترس و طمع و تحلیل اثر به دری',
+        icon: 'i-news', color: 'var(--amber)', bg: 'var(--amber-soft)', badge: 'زنده و رایگان', sideBadge: 'زنده', status: 'live',
+        jumpLabel: 'رفتن به فصل ۷ (آن‌چین و داده‌ها)', jumpCh: 7,
+        features: [
+          ['فید زنده و خودکار (هر ۵ دقیقه)', 'بدون نیاز به API پولی و کاملاً رایگان.'],
+          ['برچسب صعودی / نزولی / اثر بالا', 'همراه با توضیح ساده دری برای هر تیتر مهم.'],
+          ['تقویم رویدادهای کلان (CPI / FOMC / NFP)', 'آمادگی قبل از نوسان‌های شدید بازار.']
+        ]
+      },
+      {
+        id: 'sim',
+        title: 'آزمایشگاه شبیه‌سازی ترید',
+        sub: 'ترمینال واقعی با حساب مجازی $10,000، چارت زنده، Order Book، اهرم و SL/TP خودکار',
+        icon: 'i-gamepad', color: 'var(--rose)', bg: 'var(--rose-soft)', badge: '$10,000 فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'رفتن به فصل ۱۰ (ژورنال زنده)', jumpCh: 10,
+        features: [
+          ['حساب مجازی $10,000 بدون ریسک واقعی', 'تمرین خرید و فروش Long/Short با Market و Limit.'],
+          ['خطوط زنده ENTRY / SL / TP / LIQ روی چارت', 'همراه با Order Book و کنترل سرعت حرکت بازار.'],
+          ['۵ چالش انضباطی خودکار', 'ثبت سابقه و نرخ برد در مرورگر.']
+        ]
+      },
+      {
+        id: 'glossary',
+        title: 'دیکشنری و مرجع سریع کریپتو',
+        sub: 'فرهنگ لغت A تا Z با بیش از ۷۵ اصطلاح ساده دری، فلش‌کارت و بانک لینک‌های رسمی ضدفیشینگ',
+        icon: 'i-globe', color: 'var(--cyan)', bg: 'var(--cyan-soft)', badge: '۷۵ اصطلاح فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'رفتن به فصل ۱ (مبانی)', jumpCh: 1,
+        features: [
+          ['جستجوی فوری A–Z به انگلیسی و دری', 'همراه با مثال عملی و قابلیت ذخیره.'],
+          ['بانک لینک‌های ۱۰۰٪ رسمی', 'دسترسی امن به کیف پول‌ها، اکسپلوررها و ابزارها.'],
+          ['کارت کمک‌های اولیه امنیتی', 'اقدام فوری در مواقع مشکوک به هک یا اشتباه شبکه.']
+        ]
+      },
+      {
+        id: 'resources',
+        title: 'مرکز دانلود و چک‌لیست‌ها',
+        sub: '۸ قالب آماده چاپ PDF: برگه ۲۴ کلمه، قانون‌نامه، چک‌لیست انتقال، DYOR و فایل Excel ژورنال',
+        icon: 'i-download', color: 'var(--emerald)', bg: 'var(--emerald-soft)', badge: '۸ قالب فعال', sideBadge: 'باز', status: 'live',
+        jumpLabel: 'رفتن به فصل ۱۰ (گواهی PDF)', jumpCh: 10,
+        features: [
+          ['قالب‌های چاپی تمیز A4 / PDF', 'پیش‌نمایش زنده و چاپ بدون منو و حاشیه اضافه.'],
+          ['برگه استاندارد آفلاین ۲۴ کلمه', 'جهت یادداشت دستی با خودکار بدون خطر دیجیتال.'],
+          ['دانلود مستقیم CSV برای Excel', 'ژورنال آماده معاملات با ستون‌های حرفه‌ای.']
+        ]
+      },
+      {
+        id: 'courses',
+        title: 'دوره جامع ۰ تا ۱۰۰ (۱۰ فصل)',
+        sub: 'از مبانی بلاکچین و امنیت تا تکنیکال، آن‌چین، دیفای، DYOR و گواهی پایان دوره',
+        icon: 'i-book', color: 'var(--blue)', bg: 'var(--blue-soft)', badge: 'کامل و فعال', status: 'live',
+        action: () => document.getElementById('chaptersSection').scrollIntoView({ behavior: 'smooth' })
+      }
+    ];
+
+    function renderPlatformHubs() {
+      const ordered = [platformHubs[7], ...platformHubs.slice(0, 7)];
+      document.getElementById('platformHubsGrid').innerHTML = ordered.map(h => `
+        <div class="hub-card ${h.status === 'live' ? 'live' : ''}" data-hub="${h.id}">
+          <div class="hub-top">
+            <div class="hub-icon-wrap" style="background:${h.bg};color:${h.color}">
+              <svg class="icon icon-lg"><use href="#${h.icon}"></use></svg>
+            </div>
+            <span class="chip ${h.status === 'live' ? 'chip-emerald' : 'chip-muted'}">${h.badge}</span>
+          </div>
+          <h3>${h.title}</h3>
+          <p>${h.sub}</p>
+          <div class="hub-foot" style="color:${h.status === 'live' ? 'var(--emerald)' : 'var(--blue)'}">
+            <span>${h.id === 'courses' ? 'مشاهده همه ۱۰ فصل' : 'ورود به بخش'}</span>
+            <svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('sideHubsNav').innerHTML = platformHubs.slice(0, 7).map(h => `
+        <button class="side-item" id="navHub-${h.id}" data-hub-side="${h.id}">
+          <span class="side-item-left"><svg class="icon icon-sm"><use href="#${h.icon}"></use></svg><span class="side-item-text">${h.title}</span></span>
+          <span class="chip chip-emerald" style="font-size:0.62rem;padding:2px 6px">${h.sideBadge || 'باز'}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-hub]').forEach(el => el.addEventListener('click', () => openHub(el.dataset.hub)));
+      document.querySelectorAll('[data-hub-side]').forEach(el => el.addEventListener('click', () => openHub(el.dataset.hubSide)));
+    }
+    function openHub(hubId) {
+      const h = platformHubs.find(x => x.id === hubId);
+      if (!h) return;
+      if (h.action) return h.action();
+      currentView = 'hub-' + hubId;
+      hideAllViewsAndNav();
+      const box = document.getElementById('viewHubPlaceholder');
+      box.classList.add('active');
+      document.getElementById('navHub-' + hubId)?.classList.add('active');
+      document.getElementById('btnBackDashTop').style.display = 'inline-flex';
+      document.getElementById('breadcrumbs').innerHTML = `<button id="hubCrumbHome">داشبورد</button><span>/</span><strong>${h.title}</strong>`;
+      document.getElementById('hubCrumbHome').addEventListener('click', () => window.openDashboard());
+
+      box.innerHTML = `
+        <div class="hub-hero">
+          <div>
+            <span class="chip chip-amber">بخش جدید پلتفرم • در حال تکمیل</span>
+            <h1>${h.title}</h1>
+            <p>${h.sub}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="hubJumpCourse">
+                ${h.jumpLabel || 'رفتن به دوره جامع'}
+                <svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="hubBackDash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center">
+            <div style="width:154px;height:154px;border-radius:36px;background:${h.bg};color:${h.color};display:grid;place-items:center;border:2px dashed var(--border-strong)" class="anim-float">
+              <svg class="icon" style="width:68px;height:68px;stroke-width:1.6"><use href="#${h.icon}"></use></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-sec-head">
+          <div><h2>چه امکاناتی در این بخش قرار می‌گیرد؟</h2><p>ساختار آماده است — هر وقت خواستید قدم‌به‌قدم این بخش را هم کامل می‌کنیم.</p></div>
+        </div>
+        <div class="hub-preview-grid">
+          ${(h.features || []).map(([t, d], i) => `
+            <div class="hub-feat-card">
+              <span class="chip chip-blue" style="width:fit-content">ماژول ${toFa(i + 1)}</span>
+              <h4>${t}</h4>
+              <p>${d}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('hubBackDash').addEventListener('click', () => window.openDashboard());
+      document.getElementById('hubJumpCourse').addEventListener('click', () => window.openCourseChapter(h.jumpCh || 1));
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderPlatformHubs();
+
+    /* =====================================================================
+       Auto-Scalable View Routing & Dynamic Chapter Loader (Chapters 1-10)
+    ===================================================================== */
+    const loadedChapterScripts = new Set();
+    const chapterOpeners = {};
+
+    window.registerChapter = function (id, openerFn) {
+      chapterOpeners[id] = openerFn;
+      window['openChapter' + id] = openerFn;
+    };
+    window.getChaptersRoadmap = () => chaptersList;
+
+    function hideAllViewsAndNav() {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.sidebar .side-item').forEach(b => b.classList.remove('active'));
+    }
+
+    function openDashboard() {
+      currentView = 'dashboard';
+      hideAllViewsAndNav();
+      document.getElementById('viewDashboard').classList.add('active');
+      document.getElementById('navDashboard')?.classList.add('active');
+      document.getElementById('btnBackDashTop').style.display = 'none';
+      document.getElementById('breadcrumbs').innerHTML = '<strong>داشبورد اصلی پلتفرم</strong>';
+      const st = document.querySelector('#sideLessonsGroup .side-group-title');
+      if (st) st.textContent = 'درس‌های فصل اول';
+      const sideTitle = document.querySelector('.side-progress-top span:first-child');
+      if (sideTitle) sideTitle.textContent = 'پیشرفت کل دوره';
+      renderSidebarLessons();
+      updateAllProgress();
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openChapter1(lessonIdx = currentLesson) {
+      currentView = 'chapter1';
+      hideAllViewsAndNav();
+      document.getElementById('viewChapter1').classList.add('active');
+      document.getElementById('navChapter1')?.classList.add('active');
+      document.getElementById('btnBackDashTop').style.display = 'inline-flex';
+      const st = document.querySelector('#sideLessonsGroup .side-group-title');
+      if (st) st.textContent = 'درس‌های فصل اول';
+      const sideTitle = document.querySelector('.side-progress-top span:first-child');
+      if (sideTitle) sideTitle.textContent = 'پیشرفت فصل اول';
+      setLesson(lessonIdx);
+      updateAllProgress();
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadChapterScript(id, onReady) {
+      if (id === 1) return onReady && onReady();
+      if (loadedChapterScripts.has(id)) return onReady && onReady();
+      const existing = document.querySelector(`script[data-chapter-script="${id}"]`);
+      if (existing) { if (onReady) existing.addEventListener('load', onReady, { once: true }); return; }
+      const script = document.createElement('script');
+      script.src = `/chapter${id}.js`;
+      script.dataset.chapterScript = String(id);
+      script.onload = () => { loadedChapterScripts.add(id); if (onReady) onReady(); };
+      script.onerror = () => { script.remove(); toast(`فایل chapter${id}.js هنوز در پوشه public اضافه نشده است`); };
+      document.body.appendChild(script);
+    }
+
+    window.openCourseChapter = function (id) {
+      const ch = chaptersList.find(c => c.id === id);
+      if (id !== 1 && (!ch || ch.status !== 'unlocked')) {
+        return toast(`فصل ${toFa(id)} در مرحله بعدی دوره اضافه خواهد شد`);
+      }
+      if (id === 1) return window.openChapter1(currentLesson);
+      const launch = () => {
+        const fn = chapterOpeners[id] || window['openChapter' + id];
+        if (typeof fn === 'function') { currentView = 'chapter' + id; fn(); }
+        else toast(`فایل chapter${id}.js بارگذاری شد اما تابع باز کردن فصل یافت نشد`);
+      };
+      if (loadedChapterScripts.has(id) && (chapterOpeners[id] || window['openChapter' + id])) launch();
+      else loadChapterScript(id, launch);
+    };
+
+    function setLesson(idx) {
+      currentLesson = Math.max(0, Math.min(lessonMeta.length - 1, idx));
+      document.querySelectorAll('#viewChapter1 .lesson-panel').forEach((p, i) => p.classList.toggle('active', i === currentLesson));
+      document.getElementById('breadcrumbs').innerHTML = `<button id="crumbHome">داشبورد</button><span>/</span><span>فصل ۱</span><span>/</span><strong>${lessonMeta[currentLesson].title}</strong>`;
+      document.getElementById('crumbHome').addEventListener('click', () => window.openDashboard());
+      renderLessonTabs(); renderSidebarLessons(); renderLessonFooters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markLessonDoneAndNext(idx) {
+      doneLessons.add(idx);
+      localStorage.setItem(KEYS.lessons, JSON.stringify([...doneLessons]));
+      updateAllProgress();
+      if (idx < lessonMeta.length - 1) { setLesson(idx + 1); toast(`درس «${lessonMeta[idx].title}» تکمیل شد`); }
+      else { toast('تبریک! تمام ۹ درس فصل اول را مرور کردید'); renderLessonTabs(); renderSidebarLessons(); }
+    }
+
+    function renderLessonTabs() {
+      document.getElementById('lessonTabsStrip').innerHTML = lessonMeta.map((l, i) => `
+        <button class="lesson-pill ${i === currentLesson ? 'active' : ''} ${doneLessons.has(i) ? 'done' : ''}" data-ltab="${i}">
+          <svg class="icon icon-sm" style="width:15px;height:15px"><use href="#${doneLessons.has(i) && i !== currentLesson ? 'i-check-circle' : l.icon}"></use></svg>
+          <span>${toFa(i + 1)}. ${l.title}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-ltab]').forEach(btn => btn.addEventListener('click', () => setLesson(Number(btn.dataset.ltab))));
+    }
+
+    function renderSidebarLessons() {
+      document.getElementById('sideLessonsNav').innerHTML = lessonMeta.map((l, i) => `
+        <button class="side-item ${currentView === 'chapter1' && i === currentLesson ? 'active' : ''}" data-slesson="${i}">
+          <span class="side-item-left"><span class="side-check ${doneLessons.has(i) ? 'done' : ''}"><svg class="icon" style="width:11px;height:11px;stroke-width:3"><use href="#i-check"></use></svg></span><span class="side-item-text">${toFa(i + 1)}. ${l.title}</span></span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-slesson]').forEach(btn => btn.addEventListener('click', () => window.openChapter1(Number(btn.dataset.slesson))));
+    }
+
+    function renderLessonFooters() {
+      document.querySelectorAll('#viewChapter1 .lesson-panel').forEach((panel, i) => {
+        const footer = panel.querySelector('.lesson-footer');
+        const isLast = i === lessonMeta.length - 1;
+        footer.innerHTML = `
+          <div>${i > 0 ? `<button class="btn btn-secondary btn-sm" data-prev="${i - 1}"><svg class="icon icon-sm"><use href="#i-arrow-right"></use></svg>درس قبلی</button>` : `<button class="btn btn-secondary btn-sm" data-backdash="1"><svg class="icon icon-sm"><use href="#i-home"></use></svg>بازگشت به داشبورد</button>`}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">${isLast ? `<button class="btn btn-emerald btn-sm" data-finish="1"><svg class="icon icon-sm"><use href="#i-check-circle"></use></svg>تکمیل فصل اول</button>` : `<button class="btn btn-primary btn-sm" data-nextdone="${i}">تکمیل و درس بعدی<svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg></button>`}</div>
+        `;
+      });
+      document.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', () => setLesson(Number(b.dataset.prev))));
+      document.querySelectorAll('[data-nextdone]').forEach(b => b.addEventListener('click', () => markLessonDoneAndNext(Number(b.dataset.nextdone))));
+      document.querySelectorAll('[data-backdash]').forEach(b => b.addEventListener('click', () => window.openDashboard()));
+      document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => {
+        doneLessons.add(8); localStorage.setItem(KEYS.lessons, JSON.stringify([...doneLessons]));
+        updateAllProgress(); window.openDashboard(); toast('فصل اول با موفقیت تکمیل شد!');
+      }));
+    }
+
+    // Global progress aggregator across ALL 10 chapters
+    const globalChKeys = [
+      ['crypto_v2_ch1_lessons', 9, 'crypto_v2_ch1_missions', 'crypto_v2_ch1_quiz_best'],
+      ['crypto_v2_ch2_lessons', 10, 'crypto_v2_ch2_missions', 'crypto_v2_ch2_quiz_best'],
+      ['crypto_v2_ch3_lessons', 10, 'crypto_v2_ch3_missions', 'crypto_v2_ch3_quiz_best'],
+      ['crypto_v2_ch4_lessons', 10, 'crypto_v2_ch4_missions', 'crypto_v2_ch4_quiz_best'],
+      ['crypto_v2_ch5_lessons', 10, 'crypto_v2_ch5_missions', 'crypto_v2_ch5_quiz_best'],
+      ['crypto_v2_ch6_lessons', 12, 'crypto_v2_ch6_missions', 'crypto_v2_ch6_quiz_best'],
+      ['crypto_v2_ch7_lessons', 10, 'crypto_v2_ch7_missions', 'crypto_v2_ch7_quiz_best'],
+      ['crypto_v2_ch8_lessons', 10, 'crypto_v2_ch8_missions', 'crypto_v2_ch8_quiz_best'],
+      ['crypto_v2_ch9_lessons', 10, 'crypto_v2_ch9_missions', 'crypto_v2_ch9_quiz_best'],
+      ['crypto_v2_ch10_lessons', 10, 'crypto_v2_ch10_plan90', 'crypto_v2_ch10_quiz_best']
+    ];
+
+    function updateAllProgress() {
+      let gLessons = 0, gTotalL = 0, gMissions = 0, qSum = 0, qCnt = 0;
+      globalChKeys.forEach(([lk, lt, mk, qk]) => {
+        const la = JSON.parse(localStorage.getItem(lk) || '[]');
+        const ma = JSON.parse(localStorage.getItem(mk) || '[]');
+        const q = localStorage.getItem(qk);
+        gLessons += Math.min(lt, la.length); gTotalL += lt;
+        gMissions += ma.length;
+        if (q !== null) { qSum += Number(q); qCnt++; }
+      });
+      const globalPct = Math.round((gLessons / gTotalL) * 100);
+      const ch1Pct = Math.round((doneLessons.size / lessonMeta.length) * 100);
+
+      document.getElementById('ch1ProgressText').textContent = toFa(ch1Pct) + '٪';
+      document.getElementById('ch1ProgressBar').style.width = ch1Pct + '%';
+      document.getElementById('ch1StatusBadge').textContent = ch1Pct === 100 ? 'تکمیل شده' : ch1Pct > 0 ? 'در حال یادگیری' : 'شروع از صفر';
+
+      document.getElementById('dashRingPct').textContent = toFa(globalPct) + '٪';
+      document.getElementById('dashRingCircle').style.strokeDashoffset = 132 - (132 * globalPct / 100);
+      document.getElementById('kpiLessonsDone').textContent = `${toFa(gLessons)} از ${toFa(gTotalL)}`;
+      document.getElementById('kpiMissions').textContent = `${toFa(gMissions)} مورد`;
+      document.getElementById('kpiBestQuiz').textContent = qCnt ? `${toFa(Math.round(qSum / qCnt))}٪` : '—';
+
+      if (currentView === 'chapter1') {
+        document.getElementById('sideProgressPct').textContent = toFa(ch1Pct) + '٪';
+        document.getElementById('sideProgressBar').style.width = ch1Pct + '%';
+      } else {
+        document.getElementById('sideProgressPct').textContent = toFa(globalPct) + '٪';
+        document.getElementById('sideProgressBar').style.width = globalPct + '%';
+      }
+    }
+
+    document.getElementById('brandGoHome').addEventListener('click', () => window.openDashboard());
+    document.getElementById('navDashboard').addEventListener('click', () => window.openDashboard());
+    document.getElementById('heroStartBtn').addEventListener('click', () => window.openCourseChapter(1));
+    document.getElementById('btnBackDashTop').addEventListener('click', () => window.openDashboard());
+
+    /* =====================================================================
+       Load Roadmap & Auto-Render All 10 Chapters
+    ===================================================================== */
+    const fallbackRoadmap = [
+      { id: 1, title: 'مبانی کریپتو و درک واقعی بلاکچین', subtitle: 'پول دیجیتال، عملکرد بلاکچین، کلید خصوصی، شبکه‌ها، مارکت‌کپ و رازهای ضدکلاهبرداری', duration: '۴۵ دقیقه', lessons: 9, accent: 'blue', icon: 'cube', level: 'شروع از صفر', status: 'unlocked' },
+      { id: 2, title: 'کیف پول‌ها، کلید خصوصی و امنیت پیشرفته', subtitle: 'معماری واقعی کیف پول، سرد و گرم، ساخت بدون اشتباه، استراتژی ۳ کیف پول، Revoke و ۷ راز امنیتی', duration: '۸۵ دقیقه', lessons: 10, accent: 'emerald', icon: 'shield', level: 'بسیار حیاتی', status: 'unlocked' },
+      { id: 3, title: 'شبکه‌ها، گس‌فی و انتقال بی‌خطا', subtitle: 'آناتومی تراکنش، لایه ۱ و ۲، انرژی ترون، شبیه‌ساز ارسال امن و TXID', duration: '۹۰ دقیقه', lessons: 10, accent: 'indigo', icon: 'layers', level: 'بسیار کاربردی', status: 'unlocked' },
+      { id: 4, title: 'صرافی‌ها، معامله‌گری اولیه و ترفندهای P2P', subtitle: 'CEX/DEX، تله Convert، Limit/Stop/OCO، اسکرو P2P و اسپرد افغانی', duration: '۹۵ دقیقه', lessons: 10, accent: 'amber', icon: 'wallet', level: 'بسیار کاربردی', status: 'unlocked' },
+      { id: 5, title: 'مدیریت سرمایه، روان‌شناسی و فرمول بقا', subtitle: 'ریاضی ضرر، حجم معامله، شبیه‌ساز ۲۰ معامله، تست شخصیت و ۷ راز ذهنی', duration: '۹۵ دقیقه', lessons: 10, accent: 'rose', icon: 'target', level: 'بسیار حیاتی', status: 'unlocked' },
+      { id: 6, title: 'تحلیل تکنیکال عملی و ساختار بازار', subtitle: 'سازنده کندل، ۱۰ الگو، BOS/CHoCH، شکار نقدینگی، FVG و ۵ چارت تمرینی', duration: '۱۳۵ دقیقه', lessons: 12, accent: 'blue', icon: 'chart', level: 'جامع و تخصصی', status: 'unlocked' },
+      { id: 7, title: 'تحلیل آن‌چین و ردیابی نهنگ‌ها', subtitle: 'جریان صرافی‌ها، MVRV/SOPR، Funding/OI، Bubblemaps و ۷ راز کارآگاهی', duration: '۱۰۰ دقیقه', lessons: 10, accent: 'indigo', icon: 'globe', level: 'پیشرفته', status: 'unlocked' },
+      { id: 8, title: 'دیفای، استیبل‌کوین‌ها و درآمد غیرفعال', subtitle: 'دی‌پگ، APR/APY، ضرر ناپایدار (IL)، وام‌دهی و امتیاز امنیت پروتکل', duration: '۱۰۵ دقیقه', lessons: 10, accent: 'emerald', icon: 'coins', level: 'پیشرفته', status: 'unlocked' },
+      { id: 9, title: 'تحقیق حرفه‌ای (DYOR)، توکنومیکس و ایردراپ', subtitle: 'توکنومیکس، شوک Unlock، امتیازدهنده DYOR، ضد-سیبیل و محاسبه بازده ایردراپ', duration: '۱۰۵ دقیقه', lessons: 10, accent: 'amber', icon: 'sparkles', level: 'تخصصی', status: 'unlocked' },
+      { id: 10, title: 'سیستم شخصی، ژورنال و گواهی پایان دوره', subtitle: 'قانون‌نامه شخصی، ژورنال زنده، برنامه ۹۰ روزه، آزمون بزرگ و گواهی PDF', duration: '۱۱۰ دقیقه', lessons: 10, accent: 'rose', icon: 'award', level: 'تسلط کامل', status: 'unlocked' }
+    ];
+
+    function renderChapters(list) {
+      chaptersList = list;
+      const unlocked = list.filter(c => c.status === 'unlocked');
+      const upcoming = list.filter(c => c.status !== 'unlocked');
+
+      const kpiActive = document.getElementById('kpiActiveChapters');
+      if (kpiActive) kpiActive.textContent = `${toFa(unlocked.length)} از ${toFa(list.length)}`;
+
+      document.getElementById('chaptersGrid').innerHTML = list.map(ch => {
+        const live = ch.status === 'unlocked';
+        return `
+          <div class="chapter-card ${live ? 'unlocked' : ''}" data-open-ch="${ch.id}">
+            <div class="chapter-cover cover-${ch.accent || 'blue'}">
+              <div><span class="cover-num">فصل ${toFa(ch.id)}</span><div style="font-size:0.75rem;font-weight:700;opacity:0.85">${ch.level || ''}</div></div>
+              <div class="cover-art-icon"><svg class="icon icon-lg"><use href="#i-${ch.icon || 'cube'}"></use></svg></div>
+            </div>
+            <div class="chapter-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span class="chip ${live ? 'chip-emerald' : 'chip-muted'}"><svg class="icon icon-sm" style="width:12px;height:12px"><use href="#${live ? 'i-unlock' : 'i-lock'}"></use></svg>${live ? 'آماده یادگیری' : 'به‌زودی'}</span>
+                <span style="font-size:0.76rem;color:var(--text-muted)">${toFa(ch.lessons)} درس</span>
+              </div>
+              <h3>${ch.title}</h3>
+              <p>${ch.subtitle}</p>
+              <div class="chapter-meta">
+                <span style="display:flex;align-items:center;gap:5px"><svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-clock"></use></svg>${ch.duration}</span>
+                <span style="font-weight:800;color:${live ? 'var(--blue)' : 'var(--text-muted)'}">${live ? 'ورود به فصل' : 'قفل'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-open-ch]').forEach(card => card.addEventListener('click', () => window.openCourseChapter(Number(card.dataset.openCh))));
+
+      const unlockedNav = document.getElementById('sideUnlockedNav');
+      if (unlockedNav) {
+        unlockedNav.innerHTML = unlocked.map(ch => `
+          <button class="side-item ${currentView === 'chapter' + ch.id ? 'active' : ''}" id="navChapter${ch.id}" data-side-ch="${ch.id}">
+            <span class="side-item-left"><svg class="icon icon-sm"><use href="#i-${ch.icon || 'book'}"></use></svg><span class="side-item-text">فصل ${toFa(ch.id)}: ${ch.title}</span></span>
+            <span class="chip chip-emerald" style="font-size:0.65rem;padding:2px 6px">باز</span>
+          </button>
+        `).join('');
+        unlockedNav.querySelectorAll('[data-side-ch]').forEach(btn => btn.addEventListener('click', () => window.openCourseChapter(Number(btn.dataset.sideCh))));
+      }
+
+      const upcomingNav = document.getElementById('sideUpcomingNav');
+      if (upcomingNav) {
+        upcomingNav.innerHTML = upcoming.length
+          ? upcoming.slice(0, 5).map(c => `<button class="side-item" disabled><span class="side-item-left"><svg class="icon icon-sm"><use href="#i-lock"></use></svg><span class="side-item-text">فصل ${toFa(c.id)}: ${c.title}</span></span></button>`).join('')
+          : '<div style="font-size:0.78rem;color:var(--emerald);padding:6px 10px">تمام ۱۰ فصل دوره باز هستند</div>';
+      }
+
+      unlocked.forEach(ch => { if (ch.id >= 2) loadChapterScript(ch.id); });
+    }
+
+    fetch('/api/course/roadmap')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => renderChapters(d.chapters))
+      .catch(() => renderChapters(fallbackRoadmap));
+
+    /* =====================================================================
+       Chapter 1 Interactive Logic (Preserved 100%)
+    ===================================================================== */
+    const compareConfigs = {
+      bank: {
+        svg: `<svg viewBox="0 0 740 135" fill="none"><rect x="18" y="32" width="118" height="68" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="77" y="64" text-anchor="middle" font-family="Vazirmatn" font-size="13" font-weight="800" fill="#1e3a8a">شما</text><text x="77" y="83" text-anchor="middle" font-family="Vazirmatn" font-size="11" fill="#475569">ارسال‌کننده</text><path d="M136 66H186" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 5"/><rect x="186" y="24" width="142" height="84" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="257" y="60" text-anchor="middle" font-family="Vazirmatn" font-size="12" font-weight="800" fill="#be123c">بانک مبدا</text><text x="257" y="80" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" fill="#9f1239">کارمزد + تأخیر</text><path d="M328 66H378" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 5"/><rect x="378" y="24" width="166" height="84" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="461" y="60" text-anchor="middle" font-family="Vazirmatn" font-size="12" font-weight="800" fill="#be123c">واسطه بین‌المللی و مقصد</text><text x="461" y="80" text-anchor="middle" font-family="Vazirmatn" font-size="10.5" fill="#9f1239">۲ تا ۵ روز کاری</text><path d="M544 66H600" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 5"/><rect x="600" y="32" width="122" height="68" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="661" y="64" text-anchor="middle" font-family="Vazirmatn" font-size="13" font-weight="800" fill="#1e3a8a">گیرنده</text><text x="661" y="83" text-anchor="middle" font-family="Vazirmatn" font-size="11" fill="#475569">دریافت با کسری</text></svg>`,
+        metrics: [['زمان انتقال خارجی', '۲ تا ۵ روز کاری', 'text-bad'], ['کارمزد واسطه‌ها', '۳٪ تا ۱۰٪', 'text-bad'], ['مالکیت پول', 'تحت کنترل بانک', 'text-bad'], ['روزهای تعطیل', 'بسته در آخر هفته', 'text-bad']]
+      },
+      crypto: {
+        svg: `<svg viewBox="0 0 740 135" fill="none"><rect x="26" y="28" width="150" height="78" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><text x="101" y="63" text-anchor="middle" font-family="Vazirmatn" font-size="13" font-weight="800" fill="#065f46">کیف پول شما</text><text x="101" y="83" text-anchor="middle" font-family="Vazirmatn" font-size="11" fill="#047857">کنترل کامل با شما</text><path d="M176 67H278" stroke="#059669" stroke-width="4" stroke-linecap="round"/><rect x="278" y="22" width="184" height="90" rx="20" fill="#2563eb"/><text x="370" y="62" text-anchor="middle" font-family="Vazirmatn" font-size="14" font-weight="900" fill="#ffffff">شبکه بلاکچین</text><text x="370" y="84" text-anchor="middle" font-family="Vazirmatn" font-size="11" fill="#dbeafe">تأیید مستقیم در چند دقیقه</text><path d="M462 67H564" stroke="#059669" stroke-width="4" stroke-linecap="round"/><rect x="564" y="28" width="150" height="78" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><text x="639" y="63" text-anchor="middle" font-family="Vazirmatn" font-size="13" font-weight="800" fill="#065f46">کیف پول گیرنده</text><text x="639" y="83" text-anchor="middle" font-family="Vazirmatn" font-size="11" fill="#047857">هر جای دنیا، ۲۴/۷</text></svg>`,
+        metrics: [['زمان انتقال جهانی', 'ثانیه تا چند دقیقه', 'text-good'], ['کارمزد انتقال', 'معمولاً زیر ۱ دالر', 'text-good'], ['مالکیت پول', '۱۰۰٪ در اختیار شما', 'text-good'], ['ساعات فعالیت', '۲۴ ساعته / تمام سال', 'text-good']]
+      }
+    };
+    function renderMoneyCompare(mode) {
+      document.getElementById('moneySvgBox').innerHTML = compareConfigs[mode].svg;
+      document.getElementById('moneyMetrics').innerHTML = compareConfigs[mode].metrics.map(([l, v, cls]) => `<div class="metric-card"><span>${l}</span><strong class="${cls}">${v}</strong></div>`).join('');
+    }
+    document.querySelectorAll('[data-compare]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-compare]').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderMoneyCompare(b.dataset.compare);
+    }));
+    renderMoneyCompare('bank');
+
+    // Blockchain Lab
+    const DIFF = '00', GENESIS = '0'.repeat(64);
+    const seedTexts = ['احمد ۵۰ دالر به محمود فرستاد', 'محمود ۲۰ دالر به زینب فرستاد', 'زینب ۱۵ دالر پرداخت کرد'];
+    let chain = [];
+    const bHash = b => sha256(`${b.index}|${b.prev}|${b.data}|${b.nonce}`);
+    function mine(b) { b.nonce = 0; b.hash = bHash(b); while (!b.hash.startsWith(DIFF) && b.nonce < 25000) { b.nonce++; b.hash = bHash(b); } }
+    function initChain() {
+      chain = [];
+      for (let i = 0; i < 3; i++) { const b = { index: i + 1, prev: i === 0 ? GENESIS : chain[i - 1].hash, data: seedTexts[i], nonce: 0, hash: '' }; mine(b); chain.push(b); }
+      renderChain();
+    }
+    function recalcFrom(start) { for (let i = start; i < chain.length; i++) { chain[i].prev = i === 0 ? GENESIS : chain[i - 1].hash; chain[i].hash = bHash(chain[i]); } updateChainDOM(); }
+    function validAt(i) { const prevOk = chain[i].prev === (i === 0 ? GENESIS : chain[i - 1].hash); return chain[i].hash.startsWith(DIFF) && prevOk && (i === 0 ? true : validAt(i - 1)); }
+    function renderChain() {
+      document.getElementById('blockchainGrid').innerHTML = chain.map((b, i) => `
+        <div class="block-card" id="bcard-${i}">
+          <div class="block-head"><strong>بلاک #${toFa(b.index)}</strong><span class="chip chip-muted mono">Nonce: <span id="bnonce-${i}">${b.nonce}</span></span></div>
+          <div class="field"><label>متن تراکنش:</label><textarea class="textarea" data-bidx="${i}" id="btext-${i}">${b.data}</textarea></div>
+          <div class="field"><label>هش قبلی (Prev)</label><div class="hash-box" id="bprev-${i}"></div></div>
+          <div class="field"><label>هش فعلی (Hash)</label><div class="hash-box cur" id="bhash-${i}"></div></div>
+          <button class="btn btn-secondary btn-sm" data-bmine="${i}"><svg class="icon icon-sm"><use href="#i-hammer"></use></svg>ماین بلاک #${toFa(b.index)}</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-bidx]').forEach(ta => ta.addEventListener('input', e => { const i = Number(e.target.dataset.bidx); chain[i].data = e.target.value; recalcFrom(i); }));
+      document.querySelectorAll('[data-bmine]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.bmine); chain[i].prev = i === 0 ? GENESIS : chain[i - 1].hash; mine(chain[i]); recalcFrom(i + 1); toast(`بلاک #${toFa(i + 1)} ماین شد`); }));
+      updateChainDOM();
+    }
+    function updateChainDOM() {
+      let ok = true;
+      chain.forEach((b, i) => {
+        const v = validAt(i); if (!v) ok = false;
+        document.getElementById(`bcard-${i}`).classList.toggle('invalid', !v);
+        document.getElementById(`bnonce-${i}`).textContent = b.nonce;
+        document.getElementById(`bprev-${i}`).textContent = b.prev.slice(0, 24) + '...';
+        document.getElementById(`bhash-${i}`).textContent = b.hash.slice(0, 24) + '...';
+      });
+      const badge = document.getElementById('chainStatusBadge');
+      badge.className = `chip ${ok ? 'chip-emerald' : 'chip-rose'}`;
+      badge.querySelector('use').setAttribute('href', ok ? '#i-shield' : '#i-x-circle');
+      document.getElementById('chainStatusText').textContent = ok ? 'زنجیره معتبر و ایمن است' : 'زنجیره دستکاری و نامعتبر شده است!';
+    }
+    document.getElementById('btnTamper').addEventListener('click', () => { chain[0].data = 'احمد ۵۰۰۰۰ دالر به هکر فرستاد'; document.getElementById('btext-0').value = chain[0].data; recalcFrom(0); });
+    document.getElementById('btnMineAll').addEventListener('click', () => { chain.forEach((b, i) => { b.prev = i === 0 ? GENESIS : chain[i - 1].hash; mine(b); }); updateChainDOM(); toast('کل زنجیره دوباره ماین و ترمیم شد'); });
+    document.getElementById('btnResetChain').addEventListener('click', initChain);
+    initChain();
+
+    // Wallet Demo
+    const wordsPool = ['anchor','bridge','canyon','desert','falcon','garden','harbor','island','lantern','marble','oasis','planet','quartz','river','silver','temple','valley','winter','copper','forest','horizon','meadow','summit','timber'];
+    let demoPriv = '', demoAddr = '', showPriv = false;
+    function genWallet() {
+      const copy = [...wordsPool], picked = [];
+      for (let i = 0; i < 12; i++) picked.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+      demoPriv = '0x' + sha256(picked.join(' ') + Date.now() + Math.random());
+      demoAddr = '0x' + sha256('pub:' + demoPriv).slice(0, 40);
+      document.getElementById('seedGrid').innerHTML = picked.map((w, i) => `<div class="seed-pill"><span>${String(i+1).padStart(2,'0')}</span><span>${w}</span></div>`).join('');
+      document.getElementById('demoPrivKey').textContent = demoPriv;
+      document.getElementById('demoPubAddr').textContent = demoAddr;
+      document.getElementById('demoSig').textContent = 'برای مشاهده امضا کلیک کنید.';
+      document.getElementById('sigStatus').textContent = 'آماده';
+    }
+    document.getElementById('btnGenWallet').addEventListener('click', () => { genWallet(); toast('کیف پول آزمایشی جدید ساخته شد'); });
+    document.getElementById('btnTogglePriv').addEventListener('click', () => { showPriv = !showPriv; document.getElementById('demoPrivKey').classList.toggle('blur-secret', !showPriv); document.getElementById('togglePrivText').textContent = showPriv ? 'مخفی کردن کلید' : 'نمایش کلید خصوصی'; });
+    document.getElementById('btnCopyAddr').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(demoAddr).catch(() => {}); toast('آدرس عمومی آزمایشی کاپی شد'); });
+    document.getElementById('btnSignTx').addEventListener('click', () => { const msg = document.getElementById('signInput').value.trim(); if (!msg) return; document.getElementById('demoSig').textContent = '0xSIG_' + sha256(demoPriv + msg).slice(0, 48); document.getElementById('sigStatus').textContent = 'امضا شد'; toast('تراکنش بدون افشای کلید امضا شد'); });
+    genWallet();
+
+    // Network Switcher
+    const nets = {
+      TRC20: ['۱ تا ۲.۵ دالر', 35, '۱۰ تا ۶۰ ثانیه', 82, 'نیاز به مقدار کم TRX', 'شروع آدرس با حرف T', 'انتقال رایج بین صرافی‌ها و صرافان منطقه', 'کارمزد برداشت صرافی را همیشه چک کنید.'],
+      BEP20: ['۰.۰۵ تا ۰.۳۰ دالر', 12, '۳ تا ۱۰ ثانیه', 92, 'نیاز به مقدار کم BNB', 'شروع آدرس با 0x', 'انتقال کوچک و فوق‌العاده اقتصادی', 'آدرسش شبیه اتریوم است؛ شبکه را دقیق ببینید.'],
+      ERC20: ['۳ تا ۲۰+ دالر', 88, '۳۰ ثانیه تا ۳ دقیقه', 58, 'پرداخت گس با ETH', 'شروع آدرس با 0x', 'مبالغ بسیار بالا و دیفای اصلی', 'برای انتقال‌های زیر ۱۰۰ دالر به‌صرفه نیست.'],
+      ARB: ['۰.۰۱ تا ۰.۱۵ دالر', 7, '۱ تا ۵ ثانیه', 96, 'لایه دوم اتریوم (ETH)', 'شروع آدرس با 0x', 'کاربران پیشرفته و دیفای ارزان', 'از پشتیبانی شبکه در مقصد مطمئن شوید.'],
+      TON: ['۰.۰۵ تا ۰.۲۰ دالر', 10, '۵ تا ۱۰ ثانیه', 90, 'کارمزد با ارز TON', 'برخی صرافی‌ها Memo می‌خواهند', 'اکوسیستم تلگرام و پرداخت سبک', 'اگر Memo خواست، فراموشش نکنید!']
+    };
+    function renderNet(k) {
+      const [ft, fp, st, sp, gn, pn, bf, wr] = nets[k];
+      document.getElementById('netFeeText').textContent = ft; document.getElementById('netFeeBar').style.width = fp + '%'; document.getElementById('netFeeBar').className = 'bar-fill ' + (fp > 65 ? 'rose' : fp > 25 ? 'amber' : '');
+      document.getElementById('netSpeedText').textContent = st; document.getElementById('netSpeedBar').style.width = sp + '%';
+      document.getElementById('netGasNote').textContent = gn; document.getElementById('netPrefixNote').textContent = pn; document.getElementById('netBestFor').textContent = bf; document.getElementById('netWarning').textContent = wr;
+    }
+    document.querySelectorAll('[data-net]').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('[data-net]').forEach(x => x.classList.remove('active')); t.classList.add('active'); renderNet(t.dataset.net); }));
+    renderNet('TRC20');
+
+    // Market Cap Calculator
+    const BTC_CAP = 1.8e12;
+    const fmtUSD = n => n >= 1e12 ? `$${(n/1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n/1e9).toFixed(2)}B` : n >= 1e6 ? `$${(n/1e6).toFixed(2)}M` : `$${n.toLocaleString('en-US',{maximumFractionDigits:2})}`;
+    function drawSlices(supply) {
+      const svg = document.getElementById('pieVisual');
+      const slices = supply >= 1e12 ? 32 : supply >= 1e9 ? 16 : supply >= 1e8 ? 10 : 6;
+      let lines = '';
+      for (let i = 0; i < slices; i++) { const ang = (i * 2 * Math.PI) / slices; lines += `<line x1="40" y1="40" x2="${40 + 34*Math.cos(ang)}" y2="${40 + 34*Math.sin(ang)}" stroke="#fff" stroke-width="${slices > 20 ? 1 : 2}"/>`; }
+      const color = slices >= 20 ? '#e11d48' : slices >= 12 ? '#d97706' : '#059669';
+      svg.innerHTML = `<circle cx="40" cy="40" r="34" fill="${color}" fill-opacity="0.88"/>${lines}<circle cx="40" cy="40" r="5" fill="#fff"/>`;
+      document.getElementById('pieCaption').textContent = slices >= 20 ? 'عرضه فوق‌العاده زیاد — کیک به میلیون‌ها تکه ریز تقسیم شده است.' : slices >= 12 ? 'عرضه بالا — برای رشد قیمتی نیاز به سرمایه کلان است.' : 'عرضه محدود — کمیابی می‌تواند به ارزش هر واحد کمک کند.';
+    }
+    function calcMC() {
+      const p = parseFloat(document.getElementById('calcPrice').value) || 0, s = parseFloat(document.getElementById('calcSupply').value) || 0, t = parseFloat(document.getElementById('calcTarget').value) || 0;
+      const mult = (t * s) / BTC_CAP;
+      document.getElementById('resCurCap').textContent = fmtUSD(p * s); document.getElementById('resTarCap').textContent = fmtUSD(t * s); document.getElementById('resMult').textContent = mult.toFixed(mult >= 10 ? 1 : 2) + 'x';
+      const bar = document.getElementById('resBar'); bar.style.width = Math.min(100, Math.max(4, mult * 22)) + '%';
+      const v = document.getElementById('resVerdict'), ex = document.getElementById('resExplain');
+      if (mult <= 0.15) { bar.className = 'bar-fill'; v.className = 'chip chip-emerald'; v.textContent = 'از نظر ریاضی قابل تصور'; ex.textContent = 'مارکت‌کپ هدف از بیت‌کوین بسیار کوچک‌تر است.'; }
+      else if (mult <= 1.2) { bar.className = 'bar-fill amber'; v.className = 'chip chip-amber'; v.textContent = 'بسیار دشوار و سنگین'; ex.textContent = 'پروژه باید به اندازه غول‌های اصلی بازار رشد کند.'; }
+      else { bar.className = 'bar-fill rose'; v.className = 'chip chip-rose'; v.textContent = 'توهم ریاضی — عملاً غیرممکن'; ex.textContent = `این هدف نیاز به ${mult.toFixed(1)} برابر کل پول موجود در بیت‌کوین دارد!`; }
+      drawSlices(s);
+    }
+    const mcPresets = { meme:[0.0001,1e14,1], mid:[2.5,5e8,20], eth:[3200,1.2e8,8000], btc:[90000,2e7,150000] };
+    document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { const [p, s, t] = mcPresets[b.dataset.preset]; document.getElementById('calcPrice').value = p; document.getElementById('calcSupply').value = s; document.getElementById('calcTarget').value = t; calcMC(); }));
+    ['calcPrice','calcSupply','calcTarget'].forEach(id => document.getElementById(id).addEventListener('input', calcMC));
+    calcMC();
+
+    // Secrets
+    const secrets = [
+      ['تست انتقال کوچک قبل از ارسال بزرگ', 'ترفند ۲ دلاری برای نجات تمام سرمایه', 'وقتی برای اولین بار به یک آدرس جدید پول می‌فرستید، همیشه اول ۵ یا ۱۰ دالر تست بفرستید و بعد از تأیید گیرنده باقی مبلغ را بفرستید.'],
+      ['ضدحمله مسموم‌سازی آدرس (Address Poisoning)', 'فقط چک کردن اول و آخر آدرس کافی نیست', 'هیچ‌وقت از History کاپی نکنید و ۴ حرف از وسط آدرس را هم چک کنید.'],
+      ['قانون مالکیت واقعی (Not Your Keys, Not Your Coins)', 'پول داخل صرافی دقیقاً مال کیست؟', 'برای خرید و فروش از صرافی استفاده کنید و پس‌انداز بلندمدت را به کیف پول شخصی ببرید.'],
+      ['فیلتر ۳ ثانیه‌ای تشخیص اسکم در تلگرام', 'فرمول ساده ضدکلاهبرداری', 'هر پیشنهادی که وعده سود تضمینی بدهد، عجله ایجاد کند یا درخواست اتصال کیف پول به لینک ناشناس داشته باشد، بلافاصله ببندید.'],
+      ['زمان‌بندی انتقال برای کارمزد ارزان‌تر', 'چطور چند برابر کمتر گس‌فی بدهیم؟', 'در ساعات خلوت (صبح زود به وقت کابل یا آخر هفته) کارمزد شبکه‌هایی مثل اتریوم بسیار پایین‌تر است.']
+    ];
+    document.getElementById('secretsContainer').innerHTML = secrets.map(([t, s, body], i) => `
+      <div class="secret-card ${i === 0 ? 'open' : ''}"><button class="secret-btn"><div style="display:flex;align-items:center;gap:12px"><span class="secret-num">${toFa(i + 1)}</span><div><strong style="display:block;font-size:0.96rem">${t}</strong><span style="font-size:0.8rem;color:var(--text-muted)">${s}</span></div></div><svg class="icon icon-sm" style="color:var(--amber)"><use href="#i-chevron-down"></use></svg></button><div class="secret-body"><div class="secret-tip">${body}</div></div></div>
+    `).join('');
+    document.querySelectorAll('.secret-btn').forEach(btn => btn.addEventListener('click', () => btn.closest('.secret-card').classList.toggle('open')));
+
+    // Scam Detector
+    const scams = [
+      { who: 'پشتیبانی رسمی کیف پول', ch: 'پیام تلگرام', msg: 'سلام، حساب شما در خطر بلاک شدن است. فوراً ۱۲ کلمه بازیابی را بفرستید تا رایگان امن شود.', scam: true, exp: 'صددرصد کلاهبرداری!' },
+      { who: 'ربات سود هوشمند', ch: 'تبلیغ اینستاگرام', msg: 'فقط ۵۰ دالر USDT بفرستید و فردا ۱۰۰ دالر تضمینی دریافت کنید! ظرفیت فقط تا امشب.', scam: true, exp: 'دام کلاسیک!' },
+      { who: 'انتقال امن شما', ch: 'تمرین واقعی', msg: 'دوستتان آدرس TRC20 می‌فرستد. اول ۵ دالر تست می‌زنید، پس از تأیید، باقی مبلغ را می‌فرستید.', scam: false, exp: 'کاملاً درست و حرفه‌ای!' }
+    ];
+    const scamScore = {};
+    document.getElementById('scamPhonesGrid').innerHTML = scams.map((s, i) => `
+      <div class="phone-mock"><div class="phone-notch"></div><div class="phone-header"><div class="phone-avatar"><svg class="icon icon-sm"><use href="#i-user"></use></svg></div><div><div style="font-size:0.84rem;font-weight:800">${s.who}</div><div style="font-size:0.72rem;color:var(--text-muted)">${s.ch}</div></div></div><div class="chat-bubble">${s.msg}</div><div style="display:flex;gap:8px;margin-top:auto"><button class="btn btn-rose btn-sm" style="flex:1" data-scam="${i}" data-g="true">کلاهبرداری</button><button class="btn btn-emerald btn-sm" style="flex:1" data-scam="${i}" data-g="false">امن است</button></div><div class="scam-fb" id="scfb-${i}"></div></div>
+    `).join('');
+    document.querySelectorAll('[data-scam]').forEach(btn => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.scam), ok = (btn.dataset.g === 'true') === scams[i].scam; scamScore[i] = ok;
+      const fb = document.getElementById(`scfb-${i}`); fb.className = `scam-fb show ${ok ? 'ok' : 'bad'}`; fb.textContent = (ok ? 'درست! ' : 'اشتباه! ') + scams[i].exp;
+      document.getElementById('scamScoreChip').textContent = `امتیاز شما: ${toFa(Object.values(scamScore).filter(Boolean).length)} از ۳`;
+    }));
+
+    // Missions
+    const missions = [
+      ['m1', 'در آزمایشگاه بلاکچین، بلاک #۱ را دستکاری و کل زنجیره را ماین کنید'],
+      ['m2', 'یک کیف پول آزمایشی بسازید و یک تراکنش فرضی را امضا کنید'],
+      ['m3', 'در ماشین‌حساب مارکت‌کپ، یک میم‌کوین ۱۰۰ تریلیونی را بررسی کنید'],
+      ['m4', 'در سایت mempool.space یک بلاک واقعی بیت‌کوین را ببینید'],
+      ['m5', 'آزمون نهایی فصل اول را با نمره حداقل ۸۰٪ قبول شوید']
+    ];
+    function renderMissions() {
+      document.getElementById('missionsList').innerHTML = missions.map(([id, title]) => `<div class="mission-row ${doneMissions.has(id) ? 'done' : ''}" data-mid="${id}"><div class="check-box"><svg class="icon icon-sm" style="width:14px;height:14px;stroke-width:3"><use href="#i-check"></use></svg></div><div class="m-title" style="font-size:0.9rem;font-weight:700">${title}</div></div>`).join('');
+      document.querySelectorAll('[data-mid]').forEach(r => r.addEventListener('click', () => { const id = r.dataset.mid; if (doneMissions.has(id)) doneMissions.delete(id); else doneMissions.add(id); localStorage.setItem(KEYS.missions, JSON.stringify([...doneMissions])); renderMissions(); }));
+      const pct = Math.round((doneMissions.size / missions.length) * 100);
+      document.getElementById('missionPct').textContent = toFa(pct) + '٪'; document.getElementById('missionBar').style.width = pct + '%'; document.getElementById('certBanner').classList.toggle('show', pct === 100);
+      updateAllProgress();
+    }
+    document.getElementById('btnGoToQuizFromBanner').addEventListener('click', () => setLesson(8));
+    renderMissions();
+
+    // Quiz
+    const quizData = [
+      ['اگر کسی فقط آدرس عمومی شما را داشته باشد، چه کاری می‌تواند بکند؟', ['پول را برداشت کند','فقط پول بفرستد یا موجودی را ببیند','۱۲ کلمه را بدزدد','حساب را ببندد'], 1, 'آدرس عمومی مثل شماره حساب بانکی است و هیچ دسترسی برای برداشت نمی‌دهد.'],
+      ['تغییر یک حرف در بلاک #۱ چه اثری دارد؟', ['هیچ','فقط رنگ تغییر می‌کند','هش بلاک #۱ و زنجیره بعدی نامعتبر می‌شود','سرعت زیاد می‌شود'], 2, 'هر بلاک هش بلاک قبلی را نگه می‌دارد؛ تغییر یک حرف کل زنجیره بعدی را می‌شکند.'],
+      ['مهم‌ترین بررسی قبل از ارسال USDT چیست؟', ['رنگ کیف پول','یکسان بودن شبکه فرستنده و گیرنده','تعداد دنبال‌کنندگان','فقط ۲ حرف اول آدرس'], 1, 'ارسال روی شبکه اشتباه رایج‌ترین دلیل سوختن سرمایه است.'],
+      ['ارزش واقعی یک پروژه از چه فرمولی به دست می‌آید؟', ['ظاهر قیمت','قیمت × تعداد در گردش (Market Cap)','تعداد تبلیغات','اسم ارز'], 1, 'قیمت پایین بدون بررسی عرضه کل، یک توهم ریاضی است.'],
+      ['پیام تلگرامی که ۱۲ کلمه بازیابی می‌خواهد چیست؟', ['پشتیبان واقعی','کلاهبرداری قطعی — بلاک کنید','آپدیت سیستم','جایزه'], 1, 'افشای ۱۲ کلمه یعنی دادن کلید گاوصندوق به هکر.'],
+      ['هدف از تست انتقال کوچک چیست؟', ['تأیید عملی درست بودن آدرس و شبکه بدون ریسک بالا','حذف کارمزد','سود دو برابر','افزایش قیمت'], 0, 'با تست ۵ دلاری از از دست رفتن مبالغ سنگین جلوگیری می‌کنید.']
+    ];
+    let qAns = {}, qGraded = false;
+    function renderQuiz() {
+      document.getElementById('quizWrap').innerHTML = quizData.map(([q, opts, ans, exp], qi) => `
+        <div class="quiz-card"><div style="font-weight:800;font-size:0.94rem"><span class="chip chip-blue" style="margin-left:8px">${toFa(qi+1)}</span>${q}</div><div class="quiz-opts">${opts.map((o, oi) => { let c = 'quiz-opt'; if (!qGraded && qAns[qi] === oi) c += ' selected'; if (qGraded && oi === ans) c += ' correct'; else if (qGraded && qAns[qi] === oi && oi !== ans) c += ' wrong'; return `<button class="${c}" data-qi="${qi}" data-oi="${oi}" ${qGraded?'disabled':''}>${o}</button>`; }).join('')}</div><div class="quiz-exp ${qGraded?'show':''}"><strong>توضیح:</strong> ${exp}</div></div>
+      `).join('');
+      document.querySelectorAll('.quiz-opt').forEach(b => b.addEventListener('click', () => { if (qGraded) return; qAns[Number(b.dataset.qi)] = Number(b.dataset.oi); renderQuiz(); }));
+    }
+    document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+      if (Object.keys(qAns).length < quizData.length) return toast('لطفاً به همه ۶ سوال پاسخ دهید');
+      qGraded = true; renderQuiz();
+      const correct = quizData.filter((q, i) => qAns[i] === q[2]).length;
+      const pct = Math.round((correct / quizData.length) * 100);
+      const prev = Number(localStorage.getItem(KEYS.quizBest) || 0);
+      if (pct > prev) localStorage.setItem(KEYS.quizBest, String(pct));
+      if (pct >= 80) { doneMissions.add('m5'); localStorage.setItem(KEYS.missions, JSON.stringify([...doneMissions])); renderMissions(); }
+      updateAllProgress();
+      document.getElementById('quizResultBanner').classList.add('show');
+      document.getElementById('quizResultTitle').textContent = pct >= 80 ? 'تبریک! فصل اول را با موفقیت قبول شدید' : 'توضیحات را بخوانید و دوباره تلاش کنید';
+      document.getElementById('quizResultDesc').textContent = `${toFa(correct)} پاسخ درست از ${toFa(quizData.length)} سوال.`;
+      document.getElementById('quizResultPct').textContent = toFa(pct) + '٪';
+    });
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { qAns = {}; qGraded = false; document.getElementById('quizResultBanner').classList.remove('show'); renderQuiz(); });
+    renderQuiz();
+
+    // Init
+    renderSidebarLessons();
+    renderLessonTabs();
+    renderLessonFooters();
+    updateAllProgress();
+  </script>
+  <script src="/candles.js"></script>
+  <script src="/analysis.js"></script>
+  <script src="/tools.js"></script>
+  <script src="/news.js"></script>
+  <script src="/sim.js"></script>
+  <script src="/glossary.js"></script>
+  <script src="/resources.js"></script>
+  <script src="/license.js"></script>
+  <script src="/polish.js"></script>
+  <script src="/exchanges.js"></script>
+  <script src="/videos.js"></script>
+</body>
+</html>
