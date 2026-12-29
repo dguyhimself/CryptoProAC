@@ -532,6 +532,518 @@ app.get('/api/market/pulse', async (req, res) => {
   }
 });
 
+/* =====================================================================
+   FREE Live Multi-Timeframe Quantitative Signals Engine v2
+   - Supports ANY *USDT coin search + live pair autocomplete
+   - Failover: Binance Vision -> Bybit -> OKX (zero API keys)
+   - Full 55-candle arrays: OHLCV, EMA20/50/100, BB, RSI14, MACD(12,26,9)
+   - Structured factorBreakdown & Dari decisionSummary ("Why Buy/Sell/Wait?")
+===================================================================== */
+const SIG_COINS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'TRX', 'DOGE', 'ADA'];
+const SIG_TF_MAP = {
+  '15m': { bn: '15m', by: '15',  ox: '15m', label: 'کوتاه‌مدت (15m)' },
+  '1h':  { bn: '1h',  by: '60',  ox: '1H',  label: 'روزانه (1H)' },
+  '4h':  { bn: '4h',  by: '240', ox: '4H',  label: 'سوئینگ (4H)' },
+  '1d':  { bn: '1d',  by: 'D',   ox: '1D',  label: 'میان‌مدت (1D)' }
+};
+const sigCache = {};
+const singleCoinCache = {};
+let pairsCache = {
+  ts: 0,
+  list: ['BTC','ETH','SOL','BNB','XRP','TRX','DOGE','ADA','AVAX','LINK','SUI','TON','ARB','OP','NEAR','APT','DOT','LTC','UNI','AAVE','ATOM','INJ','PEPE','SHIB','WIF','BONK','FET','RENDER','FIL','MATIC','POL','ICP','BCH','XLM','ETC','HBAR']
+};
+
+function sanitizeCoin(raw) {
+  return String(raw || '')
+    .toUpperCase()
+    .trim()
+    .replace(/[^A-Z0-9]/g, '')
+    .replace(/USDT$/, '')
+    .slice(0, 12);
+}
+
+async function fetchAvailablePairs() {
+  const now = Date.now();
+  if (pairsCache.ts && (now - pairsCache.ts) < 6 * 60 * 60 * 1000) return pairsCache.list;
+  try {
+    const r = await fetchWithTimeout('https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT', 7000);
+    if (r.ok) {
+      const j = await r.json();
+      const syms = (j.symbols || [])
+        .filter(s => s.status === 'TRADING' && s.quoteAsset === 'USDT' && !/UP$|DOWN$|BULL$|BEAR$/.test(s.baseAsset))
+        .map(s => s.baseAsset);
+      if (syms.length > 50) {
+        pairsCache = { ts: now, list: [...new Set([...SIG_COINS, ...syms])] };
+      }
+    }
+  } catch {}
+  return pairsCache.list;
+}
+
+async function fetchLiveCandles(coin, tf, limit = 180) {
+  const map = SIG_TF_MAP[tf] || SIG_TF_MAP['4h'];
+  const sym = coin + 'USDT';
+
+  // 1) Binance public market-data host (works globally, no geo-block)
+  try {
+    const r = await fetchWithTimeout(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=${map.bn}&limit=${limit}`, 6500);
+    if (r.ok) {
+      const arr = await r.json();
+      if (Array.isArray(arr) && arr.length >= 60) {
+        return { source: 'Binance', candles: arr.map(k => ({ t: +k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] })) };
+      }
+    }
+  } catch {}
+
+  // 2) Bybit v5 fallback
+  try {
+    const r = await fetchWithTimeout(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${sym}&interval=${map.by}&limit=${limit}`, 6500);
+    if (r.ok) {
+      const j = await r.json();
+      const arr = j?.result?.list;
+      if (Array.isArray(arr) && arr.length >= 60) {
+        return { source: 'Bybit', candles: arr.reverse().map(k => ({ t: +k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] })) };
+      }
+    }
+  } catch {}
+
+  // 3) OKX v5 fallback
+  try {
+    const r = await fetchWithTimeout(`https://www.okx.com/api/v5/market/candles?instId=${coin}-USDT&bar=${map.ox}&limit=${Math.min(limit, 100)}`, 6500);
+    if (r.ok) {
+      const j = await r.json();
+      const arr = j?.data;
+      if (Array.isArray(arr) && arr.length >= 60) {
+        return { source: 'OKX', candles: arr.reverse().map(k => ({ t: +k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] })) };
+      }
+    }
+  } catch {}
+
+  return null;
+}
+
+function calcEMASeries(values, period) {
+  const out = new Array(values.length).fill(null);
+  if (values.length < period) return out;
+  const k = 2 / (period + 1);
+  let ema = values.slice(0, period).reduce((a, b) => a + b, 0) / period;
+  out[period - 1] = ema;
+  for (let i = period; i < values.length; i++) {
+    ema = values[i] * k + ema * (1 - k);
+    out[i] = ema;
+  }
+  return out;
+}
+
+function calcRSISeries(closes, period = 14) {
+  const out = new Array(closes.length).fill(50);
+  if (closes.length <= period) return out;
+  let gains = 0, losses = 0;
+  for (let i = 1; i <= period; i++) {
+    const d = closes[i] - closes[i - 1];
+    if (d >= 0) gains += d; else losses -= d;
+  }
+  let avgG = gains / period, avgL = losses / period;
+  out[period] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+  for (let i = period + 1; i < closes.length; i++) {
+    const d = closes[i] - closes[i - 1];
+    avgG = (avgG * (period - 1) + (d > 0 ? d : 0)) / period;
+    avgL = (avgL * (period - 1) + (d < 0 ? -d : 0)) / period;
+    out[i] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+  }
+  return out;
+}
+
+function calcMACDSeries(closes) {
+  const e12 = calcEMASeries(closes, 12);
+  const e26 = calcEMASeries(closes, 26);
+  const macdLine = closes.map((_, i) => (e12[i] !== null && e26[i] !== null ? e12[i] - e26[i] : 0));
+  const firstValid = Math.max(0, closes.findIndex((_, i) => e26[i] !== null));
+  const validSlice = macdLine.slice(firstValid);
+  const sigSlice = calcEMASeries(validSlice, 9);
+  const sigLine = new Array(closes.length).fill(0);
+  const histLine = new Array(closes.length).fill(0);
+  for (let i = 0; i < validSlice.length; i++) {
+    const s = sigSlice[i] ?? 0;
+    sigLine[firstValid + i] = s;
+    histLine[firstValid + i] = validSlice[i] - s;
+  }
+  return { macdLine, sigLine, histLine };
+}
+
+function calcBBSeries(closes, period = 20, mult = 2) {
+  const upper = new Array(closes.length).fill(null);
+  const mid = new Array(closes.length).fill(null);
+  const lower = new Array(closes.length).fill(null);
+  const bw = new Array(closes.length).fill(0);
+  for (let i = period - 1; i < closes.length; i++) {
+    const slice = closes.slice(i - period + 1, i + 1);
+    const mean = slice.reduce((a, b) => a + b, 0) / period;
+    const variance = slice.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / period;
+    const std = Math.sqrt(variance);
+    mid[i] = mean;
+    upper[i] = mean + mult * std;
+    lower[i] = mean - mult * std;
+    bw[i] = mean > 0 ? ((upper[i] - lower[i]) / mean) * 100 : 0;
+  }
+  return { upper, mid, lower, bw };
+}
+
+function calcATR(candles, period = 14) {
+  if (candles.length <= period) return candles[candles.length - 1].c * 0.02;
+  const trs = [];
+  for (let i = 1; i < candles.length; i++) {
+    const c = candles[i], p = candles[i - 1];
+    trs.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
+  }
+  let atr = trs.slice(0, period).reduce((a, b) => a + b, 0) / period;
+  for (let i = period; i < trs.length; i++) atr = (atr * (period - 1) + trs[i]) / period;
+  return atr;
+}
+
+function fmtPriceSimple(n) {
+  if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  if (n >= 10) return '$' + n.toFixed(2);
+  if (n >= 1) return '$' + n.toFixed(3);
+  if (n >= 0.01) return '$' + n.toFixed(5);
+  return '$' + n.toFixed(8);
+}
+
+function analyzeSignal(coin, tf, candles, source, fngValue) {
+  const closes = candles.map(c => c.c);
+  const last = candles[candles.length - 1];
+  const price = last.c;
+  const n = candles.length;
+
+  const ema20Arr = calcEMASeries(closes, 20);
+  const ema50Arr = calcEMASeries(closes, 50);
+  const ema100Arr = calcEMASeries(closes, Math.min(100, Math.max(50, Math.floor(n * 0.6))));
+  const rsiArr = calcRSISeries(closes, 14);
+  const macdObj = calcMACDSeries(closes);
+  const bbObj = calcBBSeries(closes, 20, 2);
+  const atr = calcATR(candles, 14);
+
+  const ema20 = ema20Arr[n - 1] ?? price;
+  const ema50 = ema50Arr[n - 1] ?? price;
+  const ema100 = ema100Arr[n - 1] ?? ema50;
+  const rsi = rsiArr[n - 1] ?? 50;
+  const prevRsi = rsiArr[n - 2] ?? rsi;
+  const macd = macdObj.macdLine[n - 1] ?? 0;
+  const macdSig = macdObj.sigLine[n - 1] ?? 0;
+  const macdHist = macdObj.histLine[n - 1] ?? 0;
+  const prevMacdHist = macdObj.histLine[n - 2] ?? 0;
+  const bbUpper = bbObj.upper[n - 1] ?? price * 1.03;
+  const bbLower = bbObj.lower[n - 1] ?? price * 0.97;
+  const bbWidth = bbObj.bw[n - 1] ?? 0;
+  const bbPos = bbUpper > bbLower ? (price - bbLower) / (bbUpper - bbLower) : 0.5;
+
+  const avgVol = candles.slice(-21, -1).reduce((s, c) => s + c.v, 0) / 20;
+  const volRatio = avgVol > 0 ? last.v / avgVol : 1;
+
+  const recent = candles.slice(-32, -1);
+  const swingHigh = Math.max(...recent.map(c => c.h));
+  const swingLow = Math.min(...recent.map(c => c.l));
+  const distToResPct = price > 0 ? ((swingHigh - price) / price) * 100 : 0;
+  const distToSupPct = price > 0 ? ((price - swingLow) / price) * 100 : 0;
+  const atrPct = price > 0 ? (atr / price) * 100 : 0;
+  const prevClose = candles[n - 2]?.c ?? price;
+  const chgPct = prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0;
+
+  // 7 transparent quantitative factor objects
+  const factorBreakdown = [];
+  let score = 0;
+
+  // 1) EMA Trend Structure (max 28)
+  let p1 = 0, d1 = 'neutral', e1 = 'میانگین‌های متحرک درهم‌تنیده هستند — بازار هنوز روند روشنی ندارد.';
+  if (price > ema20 && ema20 > ema50 && ema50 > ema100) {
+    p1 = 28; d1 = 'bull'; e1 = `قیمت بالای هر سه میانگین EMA20 (${fmtPriceSimple(ema20)}) > EMA50 > EMA100 قرار دارد (روند صعودی کامل).`;
+  } else if (price < ema20 && ema20 < ema50 && ema50 < ema100) {
+    p1 = -28; d1 = 'bear'; e1 = `قیمت زیر هر سه میانگین EMA20 (${fmtPriceSimple(ema20)}) < EMA50 < EMA100 است (فشار نزولی کامل).`;
+  } else if (price > ema50 && ema20 >= ema50) {
+    p1 = 15; d1 = 'bull'; e1 = `ساختار میان‌مدت صعودی است و قیمت بالای EMA50 (${fmtPriceSimple(ema50)}) معامله می‌شود.`;
+  } else if (price < ema50 && ema20 <= ema50) {
+    p1 = -15; d1 = 'bear'; e1 = `قیمت پایین‌تر از EMA50 (${fmtPriceSimple(ema50)}) است و خریداران کنترل کامل ندارند.`;
+  }
+  score += p1;
+  factorBreakdown.push({ name: 'ساختار روند (EMA)', nameEn: 'EMA Trend', value: price >= ema50 ? 'Above EMA50' : 'Below EMA50', points: p1, maxPoints: 28, dir: d1, explanation: e1 });
+
+  // 2) RSI 14 (max 22)
+  let p2 = 0, d2 = 'neutral', e2 = `RSI روی ${rsi.toFixed(1)} متعادل است؛ نه اشباع خرید و نه اشباع فروش.`;
+  if (rsi <= 32) {
+    p2 = 22; d2 = 'bull'; e2 = `RSI وارد اشباع فروش (${rsi.toFixed(1)}) شده — احتمال جهش اصلاحی از کف زیاد است.`;
+  } else if (rsi >= 68) {
+    p2 = -20; d2 = 'bear'; e2 = `RSI در اشباع خرید (${rsi.toFixed(1)}) داغ شده — خرید در این نقطه ریسک اصلاح دارد!`;
+  } else if (rsi > 52 && rsi >= prevRsi) {
+    p2 = 10; d2 = 'bull'; e2 = `مومنتوم خرید سالم و رو به افزایش است (${prevRsi.toFixed(1)} -> ${rsi.toFixed(1)}).`;
+  } else if (rsi < 48 && rsi <= prevRsi) {
+    p2 = -10; d2 = 'bear'; e2 = `مومنتوم زیر خط ۵۰ و رو به ضعف است (${prevRsi.toFixed(1)} -> ${rsi.toFixed(1)}).`;
+  }
+  score += p2;
+  factorBreakdown.push({ name: 'مومنتوم RSI (14)', nameEn: 'RSI (14)', value: rsi.toFixed(1), points: p2, maxPoints: 22, dir: d2, explanation: e2 });
+
+  // 3) MACD (max 18)
+  let p3 = 0, d3 = 'neutral', e3 = 'هیستوگرام MACD تغییر جهت قاطعی ندارد.';
+  if (macdHist > 0 && macdHist >= prevMacdHist) {
+    p3 = 18; d3 = 'bull'; e3 = 'هیستوگرام MACD مثبت و در حال بزرگ شدن است — شتاب خریداران فعال است.';
+  } else if (macdHist < 0 && macdHist <= prevMacdHist) {
+    p3 = -18; d3 = 'bear'; e3 = 'هیستوگرام MACD منفی و در حال عمیق‌تر شدن است — فروشندگان مسلط‌اند.';
+  } else if (macdHist > 0) {
+    p3 = 6; d3 = 'neutral'; e3 = 'MACD هنوز مثبت است ولی شتاب صعودی کمی خسته شده است.';
+  } else if (macdHist < 0) {
+    p3 = -6; d3 = 'neutral'; e3 = 'MACD منفی است اما فشار فروش در حال سبک شدن است.';
+  }
+  score += p3;
+  factorBreakdown.push({ name: 'شتاب MACD', nameEn: 'MACD Hist', value: macdHist.toFixed(price < 1 ? 6 : 2), points: p3, maxPoints: 18, dir: d3, explanation: e3 });
+
+  // 4) Bollinger Bands (max 14)
+  let p4 = 0, d4 = 'neutral', e4 = `قیمت در میانه کانال بولینگر (${(bbPos * 100).toFixed(0)}%) قرار دارد.`;
+  if (bbPos <= 0.14) {
+    p4 = 14; d4 = 'bull'; e4 = `برخورد به کف باند بولینگر (${fmtPriceSimple(bbLower)}) — احتمال برگشت به میانه زیاد است.`;
+  } else if (bbPos >= 0.86) {
+    p4 = -14; d4 = 'bear'; e4 = `چسبیدن به سقف باند بولینگر (${fmtPriceSimple(bbUpper)}) — خرید تعقیبی پرخطر است.`;
+  } else if (bbWidth < 3.5) {
+    e4 = `فشردگی شدید بولینگر (Width: ${bbWidth.toFixed(2)}%) — آرامش قبل از یک انفجار قیمتی بزرگ!`;
+  }
+  score += p4;
+  factorBreakdown.push({ name: 'نوسان Bollinger', nameEn: 'BB Pos / BW', value: `${(bbPos * 100).toFixed(0)}% / ${bbWidth.toFixed(1)}%`, points: p4, maxPoints: 14, dir: d4, explanation: e4 });
+
+  // 5) Volume Surge (max 12)
+  let p5 = 0, d5 = 'neutral', e5 = `حجم معاملات عادی است (${volRatio.toFixed(2)}x میانگین ۲۰ کندل).`;
+  if (volRatio >= 1.35) {
+    p5 = last.c >= last.o ? 12 : -12;
+    d5 = p5 > 0 ? 'bull' : 'bear';
+    e5 = p5 > 0
+      ? `جهش حجم خرید (${volRatio.toFixed(2)}x میانگین) — حرکت فعلی تایید واقعی پول دارد!`
+      : `جهش حجم فروش (${volRatio.toFixed(2)}x میانگین) — عرضه سنگین وارد بازار شده است.`;
+  } else if (volRatio < 0.6) {
+    e5 = `حجم بسیار ضعیف (${volRatio.toFixed(2)}x میانگین) — مراقب شکست جعلی (Fakeout) باشید!`;
+  }
+  score += p5;
+  factorBreakdown.push({ name: 'تأیید حجم معاملات', nameEn: 'Volume Ratio', value: `${volRatio.toFixed(2)}x`, points: p5, maxPoints: 12, dir: d5, explanation: e5 });
+
+  // 6) Support / Resistance Room (max 10)
+  let p6 = 0, d6 = 'neutral', e6 = `فاصله تا حمایت: ${distToSupPct.toFixed(1)}% | فاصله تا مقاومت: ${distToResPct.toFixed(1)}%.`;
+  if (distToSupPct <= 1.6 && distToResPct >= 3.5) {
+    p6 = 10; d6 = 'bull'; e6 = `نزدیک حمایت کلیدی (${fmtPriceSimple(swingLow)}) با فضای رشد ${distToResPct.toFixed(1)}% تا مقاومت!`;
+  } else if (distToResPct <= 1.5 && distToSupPct >= 3.5) {
+    p6 = -10; d6 = 'bear'; e6 = `چسبیده به مقاومت (${fmtPriceSimple(swingHigh)}) — فضای رشد محدود و ریسک برگشت زیاد است.`;
+  }
+  score += p6;
+  factorBreakdown.push({ name: 'فاصله حمایت/مقاومت', nameEn: 'S/R Room', value: `S -${distToSupPct.toFixed(1)}% / R +${distToResPct.toFixed(1)}%`, points: p6, maxPoints: 10, dir: d6, explanation: e6 });
+
+  // 7) Macro Fear & Greed (max 6)
+  let p7 = 0, d7 = 'neutral', e7 = 'داده احساسات کلان در وضعیت خنثی یا نامشخص است.';
+  if (typeof fngValue === 'number') {
+    if (fngValue <= 25) { p7 = 6; d7 = 'bull'; e7 = `ترس شدید کل بازار (${fngValue}/100) — تاریخاً مناسب رصد فرصت‌های خرید پله‌ای.`; }
+    else if (fngValue >= 76) { p7 = -6; d7 = 'bear'; e7 = `طمع شدید کل بازار (${fngValue}/100) — احتیاط و ذخیره سود پله‌ای!`; }
+    else { e7 = `شاخص ترس و طمع متعادل (${fngValue}/100).`; }
+  }
+  score += p7;
+  factorBreakdown.push({ name: 'احساسات کلان (F&G)', nameEn: 'Fear & Greed', value: typeof fngValue === 'number' ? `${fngValue}/100` : 'N/A', points: p7, maxPoints: 6, dir: d7, explanation: e7 });
+
+  score = Math.max(-100, Math.min(100, Math.round(score)));
+  const bullPts = factorBreakdown.reduce((s, f) => s + (f.points > 0 ? f.points : 0), 0);
+  const bearPts = factorBreakdown.reduce((s, f) => s + (f.points < 0 ? Math.abs(f.points) : 0), 0);
+  const confidence = Math.min(96, Math.max(20, Math.round(Math.abs(score) * 0.68 + 24)));
+
+  let signal = 'NEUTRAL', signalFa = 'صبر / بی‌جهت';
+  if (score >= 42) { signal = 'STRONG BUY'; signalFa = 'خرید قوی'; }
+  else if (score >= 18) { signal = 'BUY'; signalFa = 'مایل به خرید'; }
+  else if (score <= -42) { signal = 'STRONG SELL'; signalFa = 'فروش / خروج قوی'; }
+  else if (score <= -18) { signal = 'SELL'; signalFa = 'مایل به فروش'; }
+
+  const isShort = signal.includes('SELL');
+  const riskDist = Math.max(price * 0.006, atr * 1.5);
+  const sl = isShort ? price + riskDist : Math.max(0.0000001, price - riskDist);
+  const tp1 = isShort ? Math.max(0.0000001, price - riskDist * 1.5) : price + riskDist * 1.5;
+  const tp2 = isShort ? Math.max(0.0000001, price - riskDist * 2.5) : price + riskDist * 2.5;
+  const tp3 = isShort ? Math.max(0.0000001, price - riskDist * 3.5) : price + riskDist * 3.5;
+
+  // Market Regime & Risk Level
+  let marketRegime = 'بازار رنج / خنثی';
+  if (bbWidth < 3.5) marketRegime = 'فشردگی نوسان (آماده انفجار)';
+  else if (price > ema20 && ema20 > ema50) marketRegime = 'روند صعودی';
+  else if (price < ema20 && ema20 < ema50) marketRegime = 'روند نزولی';
+
+  const riskLevel = atrPct >= 4.2 ? 'بالا (نوسان شدید)' : atrPct >= 1.8 ? 'متوسط' : 'ملایم';
+
+  // Crystal-clear "Why Buy / Sell / Wait?" Dari Decision Summary
+  let headline, actionBullets, conditionsToFlip;
+  if (signal.includes('BUY')) {
+    headline = `چرا داده‌های زنده ${coin} الان متمایل به خرید (${signal}) هستند؟`;
+    actionBullets = [
+      `جمع امتیاز عوامل صعودی (+${bullPts}) از فشار نزولی (-${bearPts}) به وضوح بیشتر است.`,
+      `حجم معاملات فعلی ${volRatio.toFixed(2)}x میانگین و RSI روی ${rsi.toFixed(1)} است — فضای حرکت تا مقاومت (${fmtPriceSimple(swingHigh)}) حدود ${distToResPct.toFixed(1)}% است.`,
+      `ورود منطقی با ریسک حداکثر ۱٪ تا ۲٪ سرمایه و Stop-Loss اجباری روی ${fmtPriceSimple(sl)}.`,
+      `در TP1 (${fmtPriceSimple(tp1)}) نیمی از سود را ذخیره کرده و Stop-Loss باقی را روی نقطه ورود بگذارید.`
+    ];
+    conditionsToFlip = [
+      `اگر کندل کامل زیر EMA50 (${fmtPriceSimple(ema50)}) بسته شود، برتری صعودی ضعیف می‌شود.`,
+      `اگر قیمت حمایت ${fmtPriceSimple(swingLow)} را با حجم بالا بشکند، فرضیه خرید باطل است.`
+    ];
+  } else if (signal.includes('SELL')) {
+    headline = `چرا داده‌های زنده ${coin} الان هشدار فروش یا عدم خرید (${signal}) می‌دهند؟`;
+    actionBullets = [
+      `جمع فشار نزولی (-${bearPts}) از عوامل صعودی (+${bullPts}) سنگین‌تر است.`,
+      `RSI روی ${rsi.toFixed(1)} و فاصله تا حمایت پایین (${fmtPriceSimple(swingLow)}) برابر ${distToSupPct.toFixed(1)}% است.`,
+      `اگر در Spot خرید دارید، از خرید هیجانی جدید خودداری کرده یا بخشی از سود را در مقاومت (${fmtPriceSimple(swingHigh)}) ذخیره کنید.`,
+      `اگر معامله Short باز می‌کنید، حتماً Stop-Loss را بالای ${fmtPriceSimple(sl)} و اهرم را پایین نگه دارید.`
+    ];
+    conditionsToFlip = [
+      `بازگشت و تثبیت بدنه کندل بالای EMA50 (${fmtPriceSimple(ema50)}) می‌تواند فشار نزولی را خنثی کند.`,
+      `شکست سقف ${fmtPriceSimple(swingHigh)} همراه با جهش حجم، سیگنال را به سمت خرید برمی‌گرداند.`
+    ];
+  } else {
+    headline = `چرا الان بهترین تصمیم برای ${coin} صبر کردن (WAIT / NEUTRAL) است؟`;
+    actionBullets = [
+      `عوامل صعودی (+${bullPts}) و نزولی (-${bearPts}) با هم در تعادل یا درگیری هستند — هیچ برتری آماری واضحی وجود ندارد!`,
+      `RSI روی ${rsi.toFixed(1)} و وضعیت بازار «${marketRegime}» است؛ ورود وسط محدوده معمولاً نرخ برد را به ۵۰/۵۰ می‌رساند.`,
+      `به‌جای معامله از روی بی‌حوصلگی، یک Alert روی مقاومت ${fmtPriceSimple(swingHigh)} و حمایت ${fmtPriceSimple(swingLow)} بگذارید.`,
+      `حرفه‌ای‌ها ۸۰٪ وقتشان را صرف صبر برای ستاپ A+ می‌کنند.`
+    ];
+    conditionsToFlip = [
+      `برای تبدیل به BUY: شکست تمیز مقاومت ${fmtPriceSimple(swingHigh)} با حجم بالای 1.3x یا برگشت قدرتمند از حمایت ${fmtPriceSimple(swingLow)}.`,
+      `برای تبدیل به SELL: شکست حمایت ${fmtPriceSimple(swingLow)} همراه با بسته شدن بدنه زیر آن.`
+    ];
+  }
+
+  // Last 55 real candles with aligned indicator series for 4 live charts
+  const chartCount = Math.min(55, n);
+  const start = n - chartCount;
+  const chart = [];
+  for (let i = start; i < n; i++) {
+    const c = candles[i];
+    chart.push({
+      t: c.t, o: c.o, h: c.h, l: c.l, c: c.c, v: c.v,
+      e20: ema20Arr[i] ?? c.c,
+      e50: ema50Arr[i] ?? c.c,
+      e100: ema100Arr[i] ?? ema50Arr[i] ?? c.c,
+      bbU: bbObj.upper[i] ?? c.h,
+      bbL: bbObj.lower[i] ?? c.l,
+      rsi: rsiArr[i] ?? 50,
+      macd: macdObj.macdLine[i] ?? 0,
+      macdSig: macdObj.sigLine[i] ?? 0,
+      macdHist: macdObj.histLine[i] ?? 0
+    });
+  }
+
+  return {
+    coin, sym: `${coin}/USDT`, tf, source,
+    price, chgPct, score, bullPts, bearPts, confidence,
+    signal, signalFa, marketRegime, riskLevel,
+    plan: {
+      side: isShort ? 'SHORT' : signal.includes('BUY') ? 'LONG' : 'WAIT',
+      entryLow: price * (isShort ? 0.998 : 0.996),
+      entryHigh: price * (isShort ? 1.004 : 1.002),
+      sl, tp1, tp2, tp3,
+      rr: '1 : 2.5',
+      riskPctMove: (riskDist / price) * 100
+    },
+    indicators: {
+      ema20, ema50, ema100, rsi,
+      macd, macdSig, macdHist,
+      bbUpper, bbLower, bbWidth, bbPos: bbPos * 100,
+      atr, atrPct, volRatio, avgVol, swingHigh, swingLow,
+      distToResPct, distToSupPct
+    },
+    factorBreakdown,
+    decisionSummary: { headline, actionBullets, conditionsToFlip },
+    reasons: factorBreakdown.map(f => ({ dir: f.dir, text: f.explanation })),
+    chart
+  };
+}
+
+async function getLatestFng() {
+  try {
+    if (pulseCache?.data?.fng?.[0]) return pulseCache.data.fng[0].value;
+    const fr = await fetchWithTimeout('https://api.alternative.me/fng/?limit=1', 4000);
+    if (fr.ok) { const fd = await fr.json(); return Number(fd?.data?.[0]?.value) || null; }
+  } catch {}
+  return null;
+}
+
+async function getSignalsForTf(tf, force = false) {
+  const validTf = SIG_TF_MAP[tf] ? tf : '4h';
+  const now = Date.now();
+  const cached = sigCache[validTf];
+  if (!force && cached && (now - cached.ts) < 60 * 1000) return { ...cached.payload, cached: true };
+
+  const fngVal = await getLatestFng();
+  const settled = await Promise.allSettled(
+    SIG_COINS.map(async coin => {
+      const res = await fetchLiveCandles(coin, validTf, 180);
+      if (!res) throw new Error('No candles for ' + coin);
+      return analyzeSignal(coin, validTf, res.candles, res.source, fngVal);
+    })
+  );
+  const items = settled.filter(s => s.status === 'fulfilled').map(s => s.value);
+  const payload = { live: items.length > 0, tf: validTf, tfLabel: SIG_TF_MAP[validTf].label, fng: fngVal, updatedAt: now, count: items.length, items };
+  if (items.length) sigCache[validTf] = { ts: now, payload };
+  return payload;
+}
+
+app.get('/api/signals/coins', async (req, res) => {
+  const q = sanitizeCoin(req.query.q || '');
+  const list = await fetchAvailablePairs();
+  const filtered = q ? list.filter(s => s.includes(q)).slice(0, 24) : list.slice(0, 40);
+  res.json({ total: list.length, coins: filtered });
+});
+
+app.get('/api/signals/coin', async (req, res) => {
+  try {
+    const coin = sanitizeCoin(req.query.symbol || '');
+    const tf = SIG_TF_MAP[req.query.tf] ? String(req.query.tf) : '4h';
+    if (!coin || coin.length < 2) return res.status(400).json({ error: 'نام ارز نامعتبر است (مثلاً BTC یا PEPE).' });
+
+    const key = `${coin}:${tf}`;
+    const now = Date.now();
+    if (req.query.refresh !== '1' && singleCoinCache[key] && (now - singleCoinCache[key].ts) < 45 * 1000) {
+      return res.json({ live: true, cached: true, updatedAt: singleCoinCache[key].ts, item: singleCoinCache[key].item });
+    }
+    const fngVal = await getLatestFng();
+    const fetched = await fetchLiveCandles(coin, tf, 180);
+    if (!fetched) return res.status(404).json({ error: `جفت‌ارز ${coin}/USDT در Binance، Bybit یا OKX پیدا نشد.` });
+
+    const item = analyzeSignal(coin, tf, fetched.candles, fetched.source, fngVal);
+    singleCoinCache[key] = { ts: now, item };
+    res.json({ live: true, cached: false, updatedAt: now, item });
+  } catch {
+    res.status(500).json({ error: 'خطا در تحلیل زنده ارز.' });
+  }
+});
+
+app.get('/api/signals', async (req, res) => {
+  try {
+    const data = await getSignalsForTf(String(req.query.tf || '4h'), req.query.refresh === '1');
+    res.json(data);
+  } catch {
+    res.status(500).json({ live: false, error: 'Failed to compute live signals', items: [] });
+  }
+});
+
+app.get('/api/signals/matrix', async (req, res) => {
+  try {
+    const tfs = ['15m', '1h', '4h', '1d'];
+    const results = await Promise.all(tfs.map(tf => getSignalsForTf(tf, false)));
+    const matrix = SIG_COINS.map(coin => {
+      const row = { coin, sym: `${coin}/USDT`, tfs: {}, alignedScore: 0 };
+      results.forEach(r => {
+        const it = r.items.find(x => x.coin === coin);
+        if (it) {
+          row.tfs[r.tf] = { signal: it.signal, score: it.score, price: it.price };
+          row.alignedScore += it.score;
+          row.price = it.price;
+        }
+      });
+      row.avgScore = Math.round(row.alignedScore / 4);
+      return row;
+    });
+    res.json({ live: results.some(r => r.live), updatedAt: Date.now(), matrix });
+  } catch {
+    res.status(500).json({ live: false, matrix: [] });
+  }
+});
+
 // Express 4 & 5 compatible fallback
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
