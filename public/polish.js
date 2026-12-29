@@ -153,13 +153,77 @@
     .pl-value-card p { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.55; }
 
     /* Branded Footer */
+/* Professional Multi-Column SaaS Footer */
     .pl-footer {
-      margin-top: 34px; padding: 20px 24px;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 20px; display: flex; align-items: center;
-      justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      font-size: 0.8rem; color: var(--text-muted);
+      margin-top: 42px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px 22px;
+      box-shadow: var(--shadow-sm);
+      color: var(--text-secondary);
+      position: relative;
+      overflow: hidden;
     }
+    .pl-footer::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #059669, #2563eb, #4f46e5, #d97706);
+      opacity: 0.9;
+    }
+    .pl-ft-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 1.15fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pl-ft-brand-head {
+      display: flex; align-items: center; gap: 11px; margin-bottom: 12px;
+    }
+    .pl-ft-brand-name { font-size: 1.04rem; font-weight: 900; color: var(--text-primary); line-height: 1.2; }
+    .pl-ft-brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--blue); }
+    .pl-ft-desc { font-size: 0.83rem; line-height: 1.78; color: var(--text-secondary); margin-bottom: 14px; max-width: 310px; }
+    .pl-ft-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pl-ft-stat {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .pl-ft-col h4 {
+      font-size: 0.88rem; font-weight: 900; color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .pl-ft-links { display: flex; flex-direction: column; gap: 7px; list-style: none; }
+    .pl-ft-link {
+      background: none; border: none; padding: 3px 0; cursor: pointer;
+      color: var(--text-secondary); font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      text-align: right; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      transition: color 0.16s ease, transform 0.16s ease; width: fit-content;
+    }
+    .pl-ft-link:hover { color: var(--blue); transform: translateX(-3px); }
+    .pl-ft-contact-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; background: var(--bg-subtle);
+      border: 1px solid var(--border); text-decoration: none; color: var(--text-primary);
+      margin-bottom: 8px; font-size: 0.79rem; transition: all 0.16s ease;
+    }
+    .pl-ft-contact-card:hover { border-color: var(--blue-border); background: var(--blue-soft); }
+    .pl-ft-contact-card.tg { border-color: var(--blue-border); background: var(--blue-soft); }
+    .pl-ft-disclaimer {
+      margin-top: 18px; padding: 11px 14px; border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 0.76rem; color: var(--text-muted); line-height: 1.72;
+      display: flex; align-items: flex-start; gap: 9px;
+    }
+    .pl-ft-bottom {
+      margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; font-size: 0.77rem; color: var(--text-muted);
+    }
+    .pl-ft-copy { font-weight: 700; color: var(--text-secondary); }
+    .pl-ft-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 1020px) { .pl-ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .pl-ft-grid { grid-template-columns: 1fr; } .pl-footer { padding: 24px 18px 18px; } }
 
     /* Grayscale Inactive Locked Mode */
     body.cp-locked .chapter-card,
@@ -408,17 +472,142 @@
   }
 
   const dash = document.getElementById('viewDashboard');
-  if (dash && !document.getElementById('plDashFooter')) {
+  if (dash) {
+    const oldFt = document.getElementById('plDashFooter');
+    if (oldFt) oldFt.remove();
+
+    const year = new Date().getFullYear();
     const ft = document.createElement('footer');
     ft.className = 'pl-footer';
     ft.id = 'plDashFooter';
     ft.innerHTML = `
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="brand-logo" style="width:32px;height:32px;border-radius:10px"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 9.3V22.7L16 29L5 22.7V9.3L16 3Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.2"/><path d="M10 19.5l4.2-5.5 3.4 3.4L22 11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><strong style="color:var(--text-primary)">آکادمی کریپتو (CryptoPro)</strong> — آموزش جامع، تحلیل و ابزارهای ارزهای دیجیتال</div>
+      <div class="pl-ft-grid">
+        <!-- Brand Column -->
+        <div>
+          <div class="pl-ft-brand-head">
+            <div class="brand-logo" style="width:40px;height:40px;border-radius:12px">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <path d="M16 3L27 9.3V22.7L16 29L5 22.7V9.3L16 3Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.2"/>
+                <path d="M10 19.5l4.2-5.5 3.4 3.4L22 11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="pl-ft-brand-name">آکادمی کریپتو</div>
+              <div class="pl-ft-brand-sub ltr mono">CryptoPro Academy</div>
+            </div>
+          </div>
+          <p class="pl-ft-desc">
+            جامع‌ترین پلتفرم فارسی و دری‌زبان برای یادگیری عملی، ایمن و بدون اضافه‌گویی ارزهای دیجیتال — از صفر مطلق تا تحلیلگر و معامله‌گر مستقل.
+          </p>
+          <div class="pl-ft-stats">
+            <span class="pl-ft-stat">۱۰ فصل دوره</span>
+            <span class="pl-ft-stat">۳۲ کندل</span>
+            <span class="pl-ft-stat">سیگنال زنده</span>
+            <span class="pl-ft-stat">شبیه‌ساز $10k</span>
+          </div>
+        </div>
+
+        <!-- Quick Sections -->
+        <div class="pl-ft-col">
+          <h4>بخش‌های اصلی</h4>
+          <ul class="pl-ft-links">
+            <li><button class="pl-ft-link" data-ftscroll="chaptersSection">دوره جامع ۰ تا ۱۰۰</button></li>
+            <li><button class="pl-ft-link" data-ftscroll="exDashSection">مسیر صرافی‌ها (Binance/Bybit/OKX)</button></li>
+            <li><button class="pl-ft-link" data-ftscroll="vdDashSection">آرشیو ۲۵ ویدیوی برتر</button></li>
+            <li><button class="pl-ft-link" data-ftscroll="sgDashSection">سیگنال‌های زنده هوشمند</button></li>
+            <li><button class="pl-ft-link" data-ftscroll="inDashSection">راه‌های درآمدزایی</button></li>
+          </ul>
+        </div>
+
+        <!-- Hubs & Tools -->
+        <div class="pl-ft-col">
+          <h4>ابزارها و منابع</h4>
+          <ul class="pl-ft-links">
+            <li><button class="pl-ft-link" data-fthub="candles">دایرة‌المعارف ۳۲ کندل</button></li>
+            <li><button class="pl-ft-link" data-fthub="analysis">مرکز تحلیل و ۲۰ ستاپ</button></li>
+            <li><button class="pl-ft-link" data-fthub="tools">۸ ماشین‌حساب معاملاتی</button></li>
+            <li><button class="pl-ft-link" data-fthub="news">اخبار زنده بازار</button></li>
+            <li><button class="pl-ft-link" data-fthub="sim">ترمینال مجازی $10,000</button></li>
+            <li><button class="pl-ft-link" data-fthub="glossary">دیکشنری A–Z و لینک‌های رسمی</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Support -->
+        <div class="pl-ft-col">
+          <h4>پشتیبانی و ارتباط</h4>
+          <a class="pl-ft-contact-card tg" href="https://t.me/dguyhimselfs" target="_blank" rel="noopener">
+            <div>
+              <strong style="display:block;color:var(--blue)">تلگرام (پیشنهاد شده)</strong>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-secondary)">@dguyhimselfs</span>
+            </div>
+            <svg class="icon icon-sm" style="color:var(--blue)"><use href="#i-arrow-left"></use></svg>
+          </a>
+          <a class="pl-ft-contact-card" href="https://wa.me/93782520933" target="_blank" rel="noopener">
+            <div>
+              <strong style="display:block;color:var(--emerald)">واتس‌اپ</strong>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-secondary)" dir="ltr">+93 782 520 933</span>
+            </div>
+            <svg class="icon icon-sm" style="color:var(--emerald)"><use href="#i-arrow-left"></use></svg>
+          </a>
+          <button class="pl-ft-link" id="plFtFaqBtn" style="margin-top:4px;color:var(--amber)">
+            <svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-key"></use></svg>
+            سوالات متداول و فعال‌سازی لایسنس
+          </button>
+        </div>
       </div>
-      <div>تمام محتواها جنبه آموزشی دارند و توصیه مالی محسوب نمی‌شوند.</div>
+
+      <div class="pl-ft-disclaimer">
+        <svg class="icon icon-sm" style="color:var(--amber);margin-top:2px"><use href="#i-info"></use></svg>
+        <span>
+          <strong>سلب مسئولیت:</strong> تمامی درس‌ها، تحلیل‌ها، سیگنال‌های کمی و ابزارهای این پلتفرم صرفاً جنبه آموزشی و اطلاع‌رسانی دارند و توصیه مالی یا ضمانت سود محسوب نمی‌شوند. بازار ارزهای دیجیتال دارای ریسک نوسان بالاست؛ همیشه با تحقیق شخصی (DYOR) و مدیریت سرمایه تصمیم بگیرید.
+        </span>
+      </div>
+
+      <div class="pl-ft-bottom">
+        <div class="pl-ft-copy">
+          © ${year} آکادمی کریپتو (<span class="ltr">CryptoPro</span>). تمامی حقوق این اثر محفوظ است.
+        </div>
+        <div class="pl-ft-badges">
+          <span class="pl-ft-stat">ویژه کاربران فارسی و دری‌زبان</span>
+          <span class="pl-ft-stat mono">v2.0</span>
+          <button class="pl-ft-link" id="plFtTopBtn" style="font-size:0.76rem">بازگشت به بالا</button>
+        </div>
+      </div>
     `;
     dash.appendChild(ft);
+
+    // Wire smooth navigation links inside footer
+    ft.querySelectorAll('[data-ftscroll]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.ftscroll);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    ft.querySelectorAll('[data-fthub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.fthub;
+        if (document.body.classList.contains('cp-locked') && typeof window.openUnlockModal === 'function') {
+          return window.openUnlockModal('unlock', btn.textContent.trim());
+        }
+        const map = {
+          candles: window.openCandlesHub,
+          analysis: window.openAnalysisHub,
+          tools: window.openToolsHub,
+          news: window.openNewsHub,
+          sim: window.openSimHub,
+          glossary: window.openGlossaryHub,
+          resources: window.openResourcesHub
+        };
+        if (typeof map[id] === 'function') map[id]();
+      });
+    });
+
+    document.getElementById('plFtFaqBtn')?.addEventListener('click', () => {
+      if (typeof window.openUnlockModal === 'function') window.openUnlockModal('faq');
+    });
+    document.getElementById('plFtTopBtn')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 })();
