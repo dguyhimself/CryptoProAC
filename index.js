@@ -1044,6 +1044,124 @@ app.get('/api/signals/matrix', async (req, res) => {
   }
 });
 
+/* =====================================================================
+   FREE Live Token & Honeypot Security Scanner (GoPlus + DexScreener)
+===================================================================== */
+const scamTokenCache = {};
+const SCAM_CHAINS = {
+  '1':      { name: 'Ethereum',  gp: '1' },
+  '56':     { name: 'BNB Chain', gp: '56' },
+  '8453':   { name: 'Base',      gp: '8453' },
+  '42161':  { name: 'Arbitrum',  gp: '42161' },
+  '137':    { name: 'Polygon',   gp: '137' },
+  'solana': { name: 'Solana',    gp: 'solana' }
+};
+
+app.get('/api/scam/token', async (req, res) => {
+  try {
+    const chain = SCAM_CHAINS[req.query.chain] ? String(req.query.chain) : '1';
+    const rawAddr = String(req.query.address || '').trim();
+    const isSol = chain === 'solana';
+    const validFormat = isSol ? /^[1-9A-HJ-NP-Za-km-z]{32,48}$/.test(rawAddr) : /^0x[a-fA-F0-9]{40}$/.test(rawAddr);
+    if (!validFormat) {
+      return res.status(400).json({ error: isSol ? 'فرمت آدرس Solana معتبر نیست.' : 'فرمت آدرس قرارداد EVM باید با 0x و ۴۲ کاراکتر باشد.' });
+    }
+
+    const cacheKey = `${chain}:${rawAddr.toLowerCase()}`;
+    const now = Date.now();
+    if (scamTokenCache[cacheKey] && (now - scamTokenCache[cacheKey].ts) < 90 * 1000) {
+      return res.json({ cached: true, ...scamTokenCache[cacheKey].data });
+    }
+
+    const gpUrl = isSol
+      ? `https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses=${encodeURIComponent(rawAddr)}`
+      : `https://api.gopluslabs.io/api/v1/token_security/${SCAM_CHAINS[chain].gp}?contract_addresses=${encodeURIComponent(rawAddr)}`;
+    const dexUrl = `https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(rawAddr)}`;
+
+    const [gpRes, dexRes] = await Promise.allSettled([
+      fetchWithTimeout(gpUrl, 7000).then(r => r.json()),
+      fetchWithTimeout(dexUrl, 7000).then(r => r.json())
+    ]);
+
+    const gpJson = gpRes.status === 'fulfilled' ? gpRes.value : null;
+    const gpMap = gpJson?.result || {};
+    const gpObj = gpMap[rawAddr] || gpMap[rawAddr.toLowerCase()] || Object.values(gpMap)[0] || null;
+
+    const dexPairs = (dexRes.status === 'fulfilled' && Array.isArray(dexRes.value?.pairs)) ? dexRes.value.pairs : [];
+    dexPairs.sort((a, b) => (b?.liquidity?.usd || 0) - (a?.liquidity?.usd || 0));
+    const topPair = dexPairs[0] || null;
+
+    if (!gpObj && !topPair) {
+      return res.status(404).json({ error: 'اطلاعاتی برای این آدرس در این شبکه پیدا نشد — شبکه انتخابی را چک کنید.' });
+    }
+
+    const isTrue = v => v === '1' || v === 1 || v === true || (v && v.status === 1);
+    const buyTax = gpObj?.buy_tax !== undefined ? Number(gpObj.buy_tax) * 100 : 0;
+    const sellTax = gpObj?.sell_tax !== undefined ? Number(gpObj.sell_tax) * 100 : 0;
+    const isHoneypot = isTrue(gpObj?.is_honeypot);
+    const isFake = isTrue(gpObj?.fake_token) || isTrue(gpObj?.is_airdrop_scam);
+    const isMintable = isTrue(gpObj?.is_mintable) || isTrue(gpObj?.mintable);
+    const isBlacklisted = isTrue(gpObj?.is_blacklisted) || isTrue(gpObj?.freezable);
+    const isOpenSource = gpObj?.is_open_source === undefined ? true : isTrue(gpObj?.is_open_source);
+    const isProxy = isTrue(gpObj?.is_proxy);
+    const holders = Array.isArray(gpObj?.holders) ? gpObj.holders : [];
+    const top10Pct = holders.slice(0, 10).reduce((s, h) => s + (Number(h.percent || 0) * 100), 0);
+    const liqUsd = Number(topPair?.liquidity?.usd || 0);
+    const vol24h = Number(topPair?.volume?.h24 || 0);
+    const ageDays = topPair?.pairCreatedAt ? Math.max(0, Math.floor((now - topPair.pairCreatedAt) / 86400000)) : null;
+
+    // Score calculation (0 = dangerous, 100 = clean)
+    let score = 100;
+    const flags = [];
+
+    if (isHoneypot) { score -= 75; flags.push({ bad: true, text: 'تله Honeypot! امکان فروش توکن پس از خرید قفل یا غیرممکن است!' }); }
+    else flags.push({ bad: false, text: 'تست Honeypot منفی است (امکان فروش در قرارداد باز دیده می‌شود).' });
+
+    if (isFake) { score -= 60; flags.push({ bad: true, text: 'هشدار Fake / Airdrop Scam: این توکن تقلبی یا اسپم گزارش شده است!' }); }
+
+    if (sellTax >= 20 || buyTax >= 20) {
+      score -= 40; flags.push({ bad: true, text: `مالیات خرید/فروش بسیار سنگین (Buy: ${buyTax.toFixed(1)}% / Sell: ${sellTax.toFixed(1)}%)!` });
+    } else if (sellTax > 5 || buyTax > 5) {
+      score -= 15; flags.push({ bad: true, text: `مالیات انتقال بالا (Buy: ${buyTax.toFixed(1)}% / Sell: ${sellTax.toFixed(1)}%).` });
+    } else {
+      flags.push({ bad: false, text: `مالیات خرید و فروش نرمال (Buy: ${buyTax.toFixed(1)}% / Sell: ${sellTax.toFixed(1)}%).` });
+    }
+
+    if (isMintable) { score -= 18; flags.push({ bad: true, text: 'قابلیت Mint (چاپ توکن جدید) فعال است — مراقب رقیق شدن ارزش باشید.' }); }
+    if (isBlacklisted) { score -= 12; flags.push({ bad: true, text: 'تابع Blacklist / Freeze در قرارداد وجود دارد (سازنده می‌تواند آدرس مسدود کند).' }); }
+    if (!isOpenSource) { score -= 22; flags.push({ bad: true, text: 'کد قرارداد هوشمند Open-Source / تاییدشده نیست!' }); }
+    else flags.push({ bad: false, text: 'کد قرارداد هوشمند تاییدشده و قابل مشاهده است.' });
+
+    if (isProxy) { score -= 8; flags.push({ bad: true, text: 'قرارداد از نوع Proxy است (کد آن در آینده توسط مالک قابل تغییر است).' }); }
+
+    if (top10Pct > 65) { score -= 18; flags.push({ bad: true, text: `تمرکز شدید عرضه: ۱۰ هولدر اول ${top10Pct.toFixed(1)}% توکن را دارند!` }); }
+    else if (top10Pct > 0) { flags.push({ bad: false, text: `تمرکز ۱۰ هولدر اول: ${top10Pct.toFixed(1)}%.` }); }
+
+    if (liqUsd > 0 && liqUsd < 10000) { score -= 20; flags.push({ bad: true, text: `نقدینگی استخر بسیار کم ($${liqUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })}) — خطر شدید اسلیپیج و راگ‌پول!` }); }
+    else if (liqUsd >= 10000) { flags.push({ bad: false, text: `نقدینگی DEX: $${liqUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })}.` }); }
+
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    const payload = {
+      live: true,
+      chainName: SCAM_CHAINS[chain].name,
+      address: rawAddr,
+      name: gpObj?.token_name || topPair?.baseToken?.name || 'Unknown Token',
+      symbol: gpObj?.token_symbol || topPair?.baseToken?.symbol || 'TOKEN',
+      priceUsd: topPair?.priceUsd ? Number(topPair.priceUsd) : null,
+      score,
+      isHoneypot, isFake, isMintable, isBlacklisted, isOpenSource, isProxy,
+      buyTax, sellTax, top10Pct, liqUsd, vol24h, ageDays,
+      dexId: topPair?.dexId || null,
+      dexUrl: topPair?.url || null,
+      flags
+    };
+    scamTokenCache[cacheKey] = { ts: now, data: payload };
+    res.json(payload);
+  } catch {
+    res.status(500).json({ error: 'خطا در بررسی زنده توکن.' });
+  }
+});
+
 // Express 4 & 5 compatible fallback
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
