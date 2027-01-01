@@ -13,15 +13,15 @@
   'use strict';
 
   // ==================== EDIT YOUR SALES DETAILS HERE ====================
-  const SALES_CONFIG = {
-    originalPrice: '$20',
-    salePrice: '$10',
+const SALES_CONFIG = {
+    originalPrice: '$40',
+    salePrice: '$20',
     discountLabel: '۵۰٪ تخفیف ویژه',
     telegramHandle: '@dguyhimselfs',
     telegramUrl: 'https://t.me/dguyhimselfs',
     whatsappNumber: '+93 782 520 933',
     whatsappUrl: 'https://wa.me/93782520933',
-    paymentNote: 'برای استفاده از تخفیف ۵۰ درصدی ($10 به‌جای $20) و دریافت فوری شماره سریال مادام‌العمر، مستقیماً در تلگرام (پیشنهاد شده) یا واتس‌اپ پیام بدهید.'
+    paymentNote: 'برای استفاده از تخفیف ۵۰ درصدی ($20 به‌جای $40) و دریافت فوری شماره سریال مادام‌العمر، مستقیماً در تلگرام (پیشنهاد شده) یا واتس‌اپ پیام بدهید.'
   };
   // ======================================================================
 
@@ -422,7 +422,7 @@
   const topPill = document.createElement('button');
   topPill.className = 'lc-top-pill';
   topPill.id = 'lcTopPill';
-  topPill.innerHTML = `<svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-lock"></use></svg><span>۵۰٪ تخفیف: <del>$20</del> $10</span>`;
+  topPill.innerHTML = `<svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-lock"></use></svg><span>۵۰٪ تخفیف: <del>$40</del> $20</span>`;
   if (topLeft) topLeft.prepend(topPill);
 
   const proofPill = document.createElement('button');
@@ -482,12 +482,12 @@
   setInterval(() => { if (!isLicensed) updateProofUI(); }, 10 * 60 * 1000);
 
   const FAQS = [
-    ['آیا پرداخت ۱۰ دالر یک‌بار است یا ماهانه؟', 'کاملاً یک‌بار پرداخت مادام‌العمر است! هیچ اشتراک ماهانه یا هزینه پنهانی وجود ندارد. با یک‌بار پرداخت ۱۰ دالر، دسترسی همیشگی دارید.'],
+    ['آیا پرداخت 20 دالر یک‌بار است یا ماهانه؟', 'کاملاً یک‌بار پرداخت مادام‌العمر است! هیچ اشتراک ماهانه یا هزینه پنهانی وجود ندارد. با یک‌بار پرداخت 20 دالر، دسترسی همیشگی دارید.'],
     ['آیا فصل‌ها و ابزارهای جدید آینده هم برای من باز می‌شود؟', 'بله! کسانی که همین الان در زمان تخفیف ۵۰٪ ثبت‌نام می‌کنند، تمام بخش‌ها، آپدیت‌ها و ابزارهای جدیدی که در آینده اضافه می‌شوند را ۱۰۰٪ رایگان و بدون پرداخت اضافی دریافت خواهند کرد.'],
     ['چطور از داخل افغانستان یا خارج پرداخت کنم؟', 'کافیست در تلگرام (@dguyhimselfs) یا واتس‌اپ پیام بدهید؛ روش پرداخت راحت و متناسب با محل زندگی شما (نقدی/حواله یا آنلاین) در چند دقیقه هماهنگ می‌شود و سریال فوراً برایتان ارسال می‌گردد.'],
     ['آیا می‌توانم هم در گوشی و هم در لپ‌تاپ استفاده کنم؟', 'بله! هر شماره سریال قابلیت فعال‌سازی همزمان روی ۲ دستگاه شخصی (مثلاً یک گوشی و یک کمپیوتر) را دارد. اگر گوشی خود را عوض کردید هم رایگان برایتان ریست می‌کنیم.'],
     ['من هیچ تجربه‌ای از کریپتو ندارم، آیا یاد می‌گیرم؟', 'صددرصد. دوره دقیقاً از صفر مطلق با زبان ساده دری، تصاویر آموزشی، ۳۲ کندل انیمیشن‌دار و شبیه‌ساز $10,000 بدون ریسک شروع می‌شود تا قدم‌به‌قدم مسلط شوید.'],
-    ['چرا ارزش واقعی دوره خیلی بیشتر از ۱۰ دالر است؟', 'فقط آموزش کامل Binance / Bybit / OKX، آرشیو ۲۵ ویدیو، سیگنال‌های زنده، ترمینال مجازی و ۱۰ فصل دوره ۰ تا ۱۰۰ به‌صورت جداگانه ده‌ها دالر ارزش دارند؛ این تخفیف ۵۰٪ موقت برای دسترسی راحت‌تر کاربران افغان در نظر گرفته شده است.']
+    ['چرا ارزش واقعی دوره خیلی بیشتر از 20 دالر است؟', 'فقط آموزش کامل Binance / Bybit / OKX، آرشیو ۲۵ ویدیو، سیگنال‌های زنده، ترمینال مجازی و ۱۰ فصل دوره ۰ تا ۱۰۰ به‌صورت جداگانه ده‌ها دالر ارزش دارند؛ این تخفیف ۵۰٪ موقت برای دسترسی راحت‌تر کاربران افغان در نظر گرفته شده است.']
   ];
 
   const modalBg = document.createElement('div');
@@ -510,7 +510,7 @@
         <div>
           <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
             <span class="chip chip-rose" style="font-size:0.69rem">${SALES_CONFIG.discountLabel}</span>
-            <span style="font-size:0.73rem;font-weight:700;color:var(--text-secondary)">تا برگشت قیمت به $20:</span>
+            <span style="font-size:0.73rem;font-weight:700;color:var(--text-secondary)">تا برگشت قیمت به $40:</span>
           </div>
           <div class="lc-price-box">
             <span class="lc-old-big">${SALES_CONFIG.originalPrice}</span>
@@ -551,7 +551,7 @@
           <span>تأیید سریال و باز کردن کامل پلتفرم</span>
         </button>
         <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:10px">
-          هنوز سریال ندارید؟ <button id="lcQuickToBuy" style="background:none;border:none;color:var(--blue);font-family:inherit;font-weight:800;cursor:pointer;text-decoration:underline">همین الان با ۵۰٪ تخفیف ($10) تهیه کنید</button>
+          هنوز سریال ندارید؟ <button id="lcQuickToBuy" style="background:none;border:none;color:var(--blue);font-family:inherit;font-weight:800;cursor:pointer;text-decoration:underline">همین الان با ۵۰٪ تخفیف ($20) تهیه کنید</button>
         </div>
       </div>
 
@@ -559,8 +559,8 @@
         <div class="lc-vip-box">
           <svg class="icon" style="color:var(--emerald);margin-top:2px"><use href="#i-award"></use></svg>
           <div>
-            <strong>امتیاز ویژه خریداران فعلی (قفل قیمت $10 + آپدیت مادام‌العمر):</strong>
-            <p>با ثبت‌نام در زمان این تخفیف ۵۰٪، نه‌تنها به‌جای $20 فقط $10 می‌پردازید، بلکه <strong>تمام فصل‌ها، ابزارها و ویژگی‌های جدیدی که در آینده اضافه می‌شوند را نیز کاملاً رایگان دریافت می‌کنید!</strong></p>
+            <strong>امتیاز ویژه خریداران فعلی (قفل قیمت $20 + آپدیت مادام‌العمر):</strong>
+            <p>با ثبت‌نام در زمان این تخفیف ۵۰٪، نه‌تنها به‌جای $40 فقط $20 می‌پردازید، بلکه <strong>تمام فصل‌ها، ابزارها و ویژگی‌های جدیدی که در آینده اضافه می‌شوند را نیز کاملاً رایگان دریافت می‌کنید!</strong></p>
           </div>
         </div>
 
@@ -749,7 +749,7 @@
       }
     } else {
       topPill.classList.remove('active');
-      topPill.innerHTML = `<svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-lock"></use></svg><span>۵۰٪ تخفیف: <del style="opacity:0.7">$20</del> $10</span>`;
+      topPill.innerHTML = `<svg class="icon icon-sm" style="width:14px;height:14px"><use href="#i-lock"></use></svg><span>۵۰٪ تخفیف: <del style="opacity:0.7">$40</del> $20</span>`;
     }
     addMissingLockBadges();
     updateProofUI();
