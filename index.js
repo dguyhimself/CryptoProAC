@@ -6,56 +6,118 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 /* =====================================================================
-   Serial Number License System (Zero extra packages — JSON file store)
-   Change ADMIN_PASS before deploying online!
+   Persistent Serial Number License System
+   - On Render (production): stores permanently in Upstash Redis (free!)
+   - Locally (dev): falls back seamlessly to local licenses.json
+   - Uses in-memory cache so protected JS files use ZERO extra DB commands
 ===================================================================== */
 const fs = require('fs');
 const crypto = require('crypto');
 
-const ADMIN_PASS = process.env.ADMIN_PASS || 'admin12345'; // CHANGE THIS!
+const ADMIN_PASS = process.env.ADMIN_PASS || 'admin12345'; // Set strong password in Render Env Vars!
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const REDIS_KEY = 'cryptopro:licenses';
 const LICENSE_FILE = path.join(__dirname, 'licenses.json');
+
 const PROTECTED_JS = new Set([
   '/chapter2.js','/chapter3.js','/chapter4.js','/chapter5.js',
   '/chapter6.js','/chapter7.js','/chapter8.js','/chapter9.js','/chapter10.js',
   '/candles.js','/analysis.js','/tools.js','/news.js',
-  '/sim.js','/glossary.js','/resources.js'
+  '/sim.js','/glossary.js','/resources.js','/exchanges.js',
+  '/videos.js','/signals.js','/income.js','/scam.js'
 ]);
 
+let licenseCache = null;
+let lastSyncTs = 0;
+let initPromise = null;
+
 function generateSerialCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no confusing 0/O/1/I
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const seg = () => Array.from(crypto.randomBytes(4)).map(b => chars[b % chars.length]).join('');
   return `CPRO-${seg()}-${seg()}-${seg()}`;
 }
 
-function loadLicenses() {
-  try {
-    if (!fs.existsSync(LICENSE_FILE)) {
-      const demo = generateSerialCode();
-      const seed = [{
-        serial: demo,
-        buyer: 'Demo Test Key',
-        maxDevices: 2,
-        devices: [],
-        revoked: false,
-        createdAt: new Date().toISOString(),
-        activatedAt: null
-      }];
-      fs.writeFileSync(LICENSE_FILE, JSON.stringify(seed, null, 2));
-      console.log('----------------------------------------------------');
-      console.log('FIRST RUN DEMO SERIAL KEY:', demo);
-      console.log('ADMIN PANEL: http://localhost:3000/admin.html');
-      console.log('ADMIN PASS:', ADMIN_PASS);
-      console.log('----------------------------------------------------');
-      return seed;
-    }
-    return JSON.parse(fs.readFileSync(LICENSE_FILE, 'utf8'));
-  } catch {
-    return [];
-  }
+async function upstashCmd(cmdArray) {
+  const r = await fetch(UPSTASH_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${UPSTASH_TOKEN}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(cmdArray)
+  });
+  if (!r.ok) throw new Error('Upstash HTTP ' + r.status);
+  return r.json();
 }
 
-function saveLicenses(list) {
-  fs.writeFileSync(LICENSE_FILE, JSON.stringify(list, null, 2));
+async function ensureLicenses(force = false) {
+  const now = Date.now();
+  if (!force && licenseCache && (now - lastSyncTs) < 30 * 1000) return licenseCache;
+  if (initPromise && !force) return initPromise;
+
+  initPromise = (async () => {
+    try {
+      if (UPSTASH_URL && UPSTASH_TOKEN) {
+        const res = await upstashCmd(['GET', REDIS_KEY]);
+        if (res && res.result) {
+          licenseCache = JSON.parse(res.result);
+        } else {
+          // First ever boot on Upstash: seed with 1 demo key
+          const demo = generateSerialCode();
+          licenseCache = [{
+            serial: demo,
+            buyer: 'Demo Test Key',
+            maxDevices: 2,
+            devices: [],
+            revoked: false,
+            createdAt: new Date().toISOString(),
+            activatedAt: null
+          }];
+          await upstashCmd(['SET', REDIS_KEY, JSON.stringify(licenseCache)]);
+          console.log('FIRST RUN UPSTASH DEMO SERIAL KEY:', demo);
+        }
+      } else {
+        // Local development fallback
+        if (!fs.existsSync(LICENSE_FILE)) {
+          const demo = generateSerialCode();
+          const seed = [{
+            serial: demo,
+            buyer: 'Demo Test Key',
+            maxDevices: 2,
+            devices: [],
+            revoked: false,
+            createdAt: new Date().toISOString(),
+            activatedAt: null
+          }];
+          fs.writeFileSync(LICENSE_FILE, JSON.stringify(seed, null, 2));
+          console.log('FIRST RUN LOCAL DEMO SERIAL KEY:', demo);
+          licenseCache = seed;
+        } else {
+          licenseCache = JSON.parse(fs.readFileSync(LICENSE_FILE, 'utf8'));
+        }
+      }
+      lastSyncTs = Date.now();
+      return licenseCache;
+    } catch (err) {
+      console.error('License load error:', err.message);
+      return licenseCache || [];
+    } finally {
+      initPromise = null;
+    }
+  })();
+
+  return initPromise;
+}
+
+async function saveLicenses(list) {
+  licenseCache = list;
+  lastSyncTs = Date.now();
+  if (UPSTASH_URL && UPSTASH_TOKEN) {
+    await upstashCmd(['SET', REDIS_KEY, JSON.stringify(list)]);
+  } else {
+    fs.writeFileSync(LICENSE_FILE, JSON.stringify(list, null, 2));
+  }
 }
 
 function getCookie(req, name) {
@@ -64,10 +126,10 @@ function getCookie(req, name) {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : '';
 }
 
-function validateLicense(serial, deviceId, register = false) {
+async function validateLicense(serial, deviceId, register = false) {
   const clean = String(serial || '').trim().toUpperCase();
   if (!clean) return { valid: false, error: 'لطفاً شماره سریال را وارد کنید.' };
-  const list = loadLicenses();
+  const list = await ensureLicenses(register); // fresh read when activating
   const entry = list.find(x => x.serial === clean);
   if (!entry) return { valid: false, error: 'این شماره سریال معتبر نیست.' };
   if (entry.revoked) return { valid: false, error: 'این شماره سریال مسدود (Revoked) شده است.' };
@@ -80,19 +142,20 @@ function validateLicense(serial, deviceId, register = false) {
       if (register) {
         entry.devices.push(deviceId);
         if (!entry.activatedAt) entry.activatedAt = new Date().toISOString();
-        saveLicenses(list);
+        await saveLicenses(list);
       }
     }
   }
   return { valid: true, serial: entry.serial, buyer: entry.buyer || '', devicesUsed: entry.devices.length, maxDevices: entry.maxDevices || 2 };
 }
 
-function setLicenseCookie(res, serial, deviceId) {
+function setLicenseCookie(req, res, serial, deviceId) {
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
   const val = encodeURIComponent(`${serial}::${deviceId}`);
-  res.setHeader('Set-Cookie', `cp_license=${val}; Path=/; Max-Age=${60 * 60 * 24 * 365}; HttpOnly; SameSite=Lax`);
+  res.setHeader('Set-Cookie', `cp_license=${val}; Path=/; Max-Age=${60 * 60 * 24 * 365}; HttpOnly; SameSite=Lax${isHttps ? '; Secure' : ''}`);
 }
 
-function checkCookieAuth(req) {
+async function checkCookieAuth(req) {
   const raw = getCookie(req, 'cp_license');
   if (!raw || !raw.includes('::')) return { valid: false };
   const [serial, deviceId] = raw.split('::');
@@ -100,9 +163,9 @@ function checkCookieAuth(req) {
 }
 
 // Protect premium course/hub JS files on the server (before express.static!)
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   if (PROTECTED_JS.has(req.path)) {
-    const auth = checkCookieAuth(req);
+    const auth = await checkCookieAuth(req);
     if (!auth.valid) {
       return res.status(200).type('application/javascript').send('/* CryptoPro: License required */');
     }
@@ -110,16 +173,16 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/api/license/status', (req, res) => {
-  res.json(checkCookieAuth(req));
+app.get('/api/license/status', async (req, res) => {
+  res.json(await checkCookieAuth(req));
 });
 
-app.post('/api/license/verify', (req, res) => {
+app.post('/api/license/verify', async (req, res) => {
   const { serial, deviceId } = req.body || {};
   const dev = String(deviceId || crypto.randomBytes(8).toString('hex')).slice(0, 64);
-  const result = validateLicense(serial, dev, true);
+  const result = await validateLicense(serial, dev, true);
   if (!result.valid) return res.status(403).json(result);
-  setLicenseCookie(res, result.serial, dev);
+  setLicenseCookie(req, res, result.serial, dev);
   res.json({ ...result, deviceId: dev });
 });
 
@@ -128,22 +191,21 @@ app.post('/api/license/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-// Admin endpoints (protected by x-admin-key header)
 function requireAdmin(req, res, next) {
   const key = req.headers['x-admin-key'] || '';
   if (key !== ADMIN_PASS) return res.status(401).json({ error: 'رمز مدیریت اشتباه است.' });
   next();
 }
 
-app.get('/api/admin/licenses', requireAdmin, (req, res) => {
-  res.json({ licenses: loadLicenses() });
+app.get('/api/admin/licenses', requireAdmin, async (req, res) => {
+  res.json({ licenses: await ensureLicenses(true) });
 });
 
-app.post('/api/admin/licenses/generate', requireAdmin, (req, res) => {
+app.post('/api/admin/licenses/generate', requireAdmin, async (req, res) => {
   const count = Math.min(50, Math.max(1, parseInt(req.body?.count, 10) || 1));
   const buyer = String(req.body?.buyer || '').trim().slice(0, 80);
   const maxDevices = Math.min(10, Math.max(1, parseInt(req.body?.maxDevices, 10) || 2));
-  const list = loadLicenses();
+  const list = await ensureLicenses(true);
   const created = [];
   for (let i = 0; i < count; i++) {
     let serial = generateSerialCode();
@@ -152,40 +214,40 @@ app.post('/api/admin/licenses/generate', requireAdmin, (req, res) => {
     list.unshift(item);
     created.push(item);
   }
-  saveLicenses(list);
+  await saveLicenses(list);
   res.json({ created });
 });
 
-app.post('/api/admin/licenses/revoke', requireAdmin, (req, res) => {
+app.post('/api/admin/licenses/revoke', requireAdmin, async (req, res) => {
   const serial = String(req.body?.serial || '').trim().toUpperCase();
-  const list = loadLicenses();
+  const list = await ensureLicenses(true);
   const item = list.find(x => x.serial === serial);
   if (!item) return res.status(404).json({ error: 'سریال پیدا نشد.' });
   item.revoked = !item.revoked;
-  saveLicenses(list);
+  await saveLicenses(list);
   res.json({ item });
 });
 
-app.post('/api/admin/licenses/reset-devices', requireAdmin, (req, res) => {
+app.post('/api/admin/licenses/reset-devices', requireAdmin, async (req, res) => {
   const serial = String(req.body?.serial || '').trim().toUpperCase();
-  const list = loadLicenses();
+  const list = await ensureLicenses(true);
   const item = list.find(x => x.serial === serial);
   if (!item) return res.status(404).json({ error: 'سریال پیدا نشد.' });
   item.devices = [];
-  saveLicenses(list);
+  await saveLicenses(list);
   res.json({ item });
 });
 
-app.delete('/api/admin/licenses/:serial', requireAdmin, (req, res) => {
+app.delete('/api/admin/licenses/:serial', requireAdmin, async (req, res) => {
   const serial = String(req.params.serial || '').trim().toUpperCase();
-  const list = loadLicenses();
+  const list = await ensureLicenses(true);
   const next = list.filter(x => x.serial !== serial);
-  saveLicenses(next);
+  await saveLicenses(next);
   res.json({ deleted: list.length !== next.length });
 });
 
-// Initialize first-run demo key on boot
-loadLicenses();
+// Warm cache on boot
+ensureLicenses(true);
 app.use(express.static(path.join(__dirname, 'public')));
 
 const courseRoadmap = [
@@ -322,7 +384,11 @@ const courseRoadmap = [
 ];
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'dari-crypto-academy', version: '2.0' });
+  res.json({
+    status: 'ok',
+    service: 'dari-crypto-academy',
+    storage: (UPSTASH_URL && UPSTASH_TOKEN) ? 'upstash-redis' : 'local-json'
+  });
 });
 
 app.get('/api/course/roadmap', (req, res) => {
