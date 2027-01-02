@@ -631,7 +631,7 @@ let curItems = [], pinnedItems = [], extraItems = [], autoRefresh = true, autoTi
     .sg-chart-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 13px; padding: 10px; position: relative; }
     .sg-chart-lbl { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; direction: ltr; flex-wrap: wrap; gap: 6px; }
     .sg-hover-bar { font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; margin-bottom: 6px; direction: ltr; min-height: 28px; display: flex; gap: 11px; flex-wrap: wrap; align-items: center; }
-    .sg-chart-svg { width: 100%; height: auto; display: block; cursor: crosshair; }
+    .sg-chart-svg { width: 100%; height: auto; display: block; cursor: crosshair; direction: ltr; }
     .sg-ov-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .sg-ov-btn { padding: 3px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; cursor: pointer; }
     .sg-ov-btn.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
@@ -1551,13 +1551,11 @@ async function loadExtraCoins(tf, force, mySeq) {
     const sum = it.decisionSummary || { headline: '', actionBullets: [], conditionsToFlip: [] };
     const isPinned = pinnedCoins.includes(it.coin);
 
-    const subOscHtml = subOscMode === 'rsi_macd' ? `
+const subOscHtml = `
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>RSI (14)</span><span>${(ind.rsi || 50).toFixed(1)}</span></div>${buildOscLineSvg(it.chart.map(c => c.rsi ?? 50), 70, 30, '#4f46e5', '30', '70', 100, 0)}</div>
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>MACD (12, 26, 9)</span><span>Hist: ${(ind.macdHist || 0).toFixed(it.price < 1 ? 6 : 2)}</span></div>${buildMacdSvg(it)}</div>
-    ` : subOscMode === 'stoch_mfi' ? `
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>Stochastic %K / %D (14,3)</span><span>${ex.stochK.toFixed(1)} / ${ex.stochD.toFixed(1)}</span></div>${buildStochSvg(ex)}</div>
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>Money Flow Index (MFI 14)</span><span>${ex.mfi.toFixed(1)}</span></div>${buildOscLineSvg(ex.mfiSeries, 80, 20, '#0ea5e9', '20', '80', 100, 0)}</div>
-    ` : `
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>CCI (20)</span><span>${ex.cci.toFixed(0)}</span></div>${buildOscLineSvg(ex.cciSeries, 100, -100, '#d97706', '-100', '+100')}</div>
       <div class="sg-chart-box"><div class="sg-chart-lbl"><span>OBV (On-Balance Volume)</span><span>Trend: ${ex.obvTrend.toUpperCase()}</span></div>${buildOscLineSvg(ex.obvSeries, Math.max(...ex.obvSeries), Math.min(...ex.obvSeries), '#059669', 'Low', 'High')}</div>
     `;
@@ -1612,12 +1610,7 @@ async function loadExtraCoins(tf, force, mySeq) {
             <div class="sg-chart-lbl"><span>Volume (Real)</span><span>Ratio: ${(ind.volRatio || 1).toFixed(2)}x AVG • Buy Flow ${ex.volPressure.buyPct.toFixed(0)}%</span></div>
             ${buildVolumeSvg(it)}
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <span style="font-size:0.73rem;font-weight:800;color:var(--text-muted)">Oscillators:</span>
-            <button class="sg-ov-btn ${subOscMode === 'rsi_macd' ? 'active' : ''}" data-sgosc="rsi_macd">RSI + MACD</button>
-            <button class="sg-ov-btn ${subOscMode === 'stoch_mfi' ? 'active' : ''}" data-sgosc="stoch_mfi">Stoch + MFI</button>
-            <button class="sg-ov-btn ${subOscMode === 'cci_obv' ? 'active' : ''}" data-sgosc="cci_obv">CCI + OBV</button>
-          </div>
+          <div class="sg-chart-lbl" style="margin:2px 0 -2px"><span>All Oscillators (Live)</span><span>RSI • MACD • Stoch • MFI • CCI • OBV</span></div>
           <div class="sg-sub-charts">${subOscHtml}</div>
         </div>
         <div class="sg-2col" style="margin-top:12px">
